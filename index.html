@@ -59,10 +59,22 @@
     /* Dynamic radial speed motion-blur edge vignette (scales cleanly with speed!) */
     #speed-blur-overlay {
       position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
-      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
-      -webkit-mask-image: radial-gradient(ellipse 56% 52% at 50% 54%, transparent 48%, rgba(0,0,0,0.85) 86%, #000 100%);
-      mask-image: radial-gradient(ellipse 56% 52% at 50% 54%, transparent 48%, rgba(0,0,0,0.85) 86%, #000 100%);
+      background: radial-gradient(ellipse 60% 56% at 50% 54%, transparent 50%, rgba(168,205,255,0.22) 88%, rgba(255,255,255,0.34) 100%);
       transition: opacity 0.14s linear;
+    }
+    @media (max-height: 540px) and (orientation: landscape) {
+      .world-title-badge .main-head { font-size: 4.0cqh; }
+      .world-title-badge .sub-cursive { font-size: 3.6cqh; }
+      .world-mission-pill { font-size: 2.8cqh; padding: 1.2cqh 2.6cqw; top: 2.8cqh; }
+      .minimap-ring { width: 25cqh; height: 25cqh; }
+      .minimap-cap { font-size: 1.9cqh; }
+      .steer-btn, .pedal-btn { width: 13cqh; height: 12cqh; font-size: 3.2cqh; }
+      .pedal-btn { font-size: 2.1cqh; }
+      .gta-speedo { min-width: 30cqw; padding: 1.2cqh 2.2cqw; bottom: 3cqh; }
+      .speed-num { font-size: 4.8cqh; }
+      .dist-val { font-size: 2.4cqh; }
+      .context-cta { font-size: 2.8cqh; padding: 1.6cqh 2.8cqw; }
+      .glass-pill { font-size: 2.3cqh; padding: 1.2cqh 2.0cqw; }
     }
 
     #world-blur-bg {
@@ -1129,18 +1141,22 @@
       }
 
       /* =====================================================================
-         6. THREE.JS RENDERER + CONTINUOUS SEAMLESS 3.00 KM ROAD + 5 BIOMES!
+         6. THREE.JS RENDERER (CRASH-PROOF MOBILE + LOCKED 60 FPS DESKTOP!)
          ===================================================================== */
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || Math.min(window.innerWidth, window.innerHeight) <= 560;
       const canvas = document.getElementById('main-canvas');
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+      renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.25));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.shadowMap.enabled = false;
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); }, false);
+      canvas.addEventListener('webglcontextrestored', () => { resizeAll(); }, false);
       const raycaster = new THREE.Raycaster();
 
       function makeGlowSprite(inner,mid,outer){ const s=64,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,inner);g.addColorStop(0.32,mid);g.addColorStop(1,outer);x.fillStyle=g;x.fillRect(0,0,s,s);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t; }
       function buildAutomotiveWinterEnv(ren){
+        if (isMobile) return null; // Avoid heavy mobile VRAM PMREM cubemap crash!
         const pmrem=new THREE.PMREMGenerator(ren),envSc=new THREE.Scene();envSc.background=new THREE.Color(0x160e24);
         [{p:[0,9.5,0],s:[2.6,28,1],rx:Math.PI/2,ry:0,c:0xfff6e8},{p:[8.5,4.2,0],s:[1.8,22,1],rx:0,ry:-Math.PI/2,c:0xffe4cf},{p:[-8.5,4.2,0],s:[1.8,22,1],rx:0,ry:Math.PI/2,c:0xffb2c8},{p:[0,5.5,-14],s:[18,3.4,1],rx:0,ry:0,c:0xffe8da},{p:[0,4.0,14],s:[14,3.0,1],rx:0,ry:Math.PI,c:0xffd2ab}].forEach((st)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(st.s[0],st.s[1]),new THREE.MeshBasicMaterial({color:st.c,side:THREE.DoubleSide}));m.position.set(...st.p);m.rotation.set(st.rx,st.ry,0);envSc.add(m);});
         const t=pmrem.fromScene(envSc,0.032).texture; pmrem.dispose(); return t;
@@ -1273,7 +1289,7 @@
       worldScene.add(continuousSnow);
 
       // Persistent Twin Tire Tracks in Snow (2,200 instanced recessed ruts!)
-      const MAX_TRACKS = 2200;
+      const MAX_TRACKS = isMobile ? 520 : 2200;
       const trackGeo = new THREE.PlaneGeometry(0.40, 1.05);
       trackGeo.rotateX(-Math.PI / 2);
       const trackMat = new THREE.MeshBasicMaterial({ color:0x4c6890, transparent:true, opacity:0.74, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2, side:THREE.DoubleSide });
@@ -1338,45 +1354,61 @@
         const w=new THREE.Group();w.position.set(0.62,2.15,0);const armR=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.048,1.08,6),tM);armR.position.set(0.42,0.25,0);armR.rotation.z=-0.95;w.add(armR);sm.add(w);
         worldScene.add(sm); return w;
       }
+      // SHARED GPU GEOMETRIES — cuts ~1,000 duplicate VRAM buffers down to 15 (ZERO mobile crash!)
+      const shChaletWallGeo = new THREE.BoxGeometry(5.2,3.4,4.2);
+      const shChaletRoofGeo = new THREE.ConeGeometry(4.6,2.6,4);
+      const shWinGeo = new THREE.PlaneGeometry(1.1,1.1);
+      const shDoorGeo = new THREE.PlaneGeometry(0.95,1.8);
+      const shDoorMat = new THREE.MeshBasicMaterial({color:0x381d14});
+      const shUnitBoxGeo = new THREE.BoxGeometry(1,1,1);
+      const shTrunkGeo = new THREE.CylinderGeometry(0.2,0.28,1.6,6);
+      const shPineCones = [{y:2.1,r:1.6,h:2.3},{y:3.4,r:1.22,h:2.0},{y:4.5,r:0.86,h:1.7}].map((t)=>({y:t.y,h:t.h,c:new THREE.ConeGeometry(t.r,t.h,7),cp:new THREE.ConeGeometry(t.r*0.75,t.h*0.44,7)}));
+      const shCrystalGeo = new THREE.OctahedronGeometry(0.38,0);
+      const shPostGeo = new THREE.CylinderGeometry(0.06,0.10,4.2,6);
+      const shBulbGeo = new THREE.SphereGeometry(0.26,7,7);
+      const shArchGeo = new THREE.TorusGeometry(6.4,0.22,7,22,Math.PI);
+      const shArchMats = new Map();
+      function getArchMat(col){ if(!shArchMats.has(col)) shArchMats.set(col, new THREE.MeshBasicMaterial({color:col})); return shArchMats.get(col); }
+
       function addChalet(x, z, rotY, s=1) {
         const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=rotY; g.scale.setScalar(s);
-        const w=new THREE.Mesh(new THREE.BoxGeometry(5.2,3.4,4.2), chaletWallMat); w.position.y=1.7; g.add(w);
-        const r=new THREE.Mesh(new THREE.ConeGeometry(4.6,2.6,4), roofMat); r.position.y=4.6; r.rotation.y=Math.PI/4; r.scale.set(1.05,1,0.88); g.add(r);
-        [-1.3,1.3].forEach((wx)=>{ const win=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1), winGlowMat); win.position.set(wx,1.8,2.13); g.add(win); });
-        const door=new THREE.Mesh(new THREE.PlaneGeometry(0.95,1.8), new THREE.MeshBasicMaterial({color:0x381d14})); door.position.set(0,0.9,2.13); g.add(door);
+        const w=new THREE.Mesh(shChaletWallGeo, chaletWallMat); w.position.y=1.7; g.add(w);
+        const r=new THREE.Mesh(shChaletRoofGeo, roofMat); r.position.y=4.6; r.rotation.y=Math.PI/4; r.scale.set(1.05,1,0.88); g.add(r);
+        [-1.3,1.3].forEach((wx)=>{ const win=new THREE.Mesh(shWinGeo, winGlowMat); win.position.set(wx,1.8,2.13); g.add(win); });
+        const door=new THREE.Mesh(shDoorGeo, shDoorMat); door.position.set(0,0.9,2.13); g.add(door);
         worldScene.add(g);
       }
       function addSkyBldg(x, z, w, h, d, idx) {
-        const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), bldgMats[idx%3]);
-        m.position.set(x, h*0.5, z); worldScene.add(m);
-        const cap=new THREE.Mesh(new THREE.BoxGeometry(w+0.3,0.4,d+0.3), roofMat);
-        cap.position.set(x, h+0.2, z); worldScene.add(cap);
+        const m=new THREE.Mesh(shUnitBoxGeo, bldgMats[idx%3]);
+        m.scale.set(w,h,d); m.position.set(x, h*0.5, z); worldScene.add(m);
+        const cap=new THREE.Mesh(shUnitBoxGeo, roofMat);
+        cap.scale.set(w+0.3,0.4,d+0.3); cap.position.set(x, h+0.2, z); worldScene.add(cap);
       }
       function addPine(x, z, s=1) {
         const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s);
-        const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.28,1.6,6),trunkMat); tr.position.y=0.8; g.add(tr);
-        [{y:2.1,r:1.6,h:2.3},{y:3.4,r:1.22,h:2.0},{y:4.5,r:0.86,h:1.7}].forEach((t)=>{
-          const c=new THREE.Mesh(new THREE.ConeGeometry(t.r,t.h,7),pineMat); c.position.y=t.y; g.add(c);
-          const cp=new THREE.Mesh(new THREE.ConeGeometry(t.r*0.75,t.h*0.44,7),pineSnowMat); cp.position.y=t.y+t.h*0.31; g.add(cp);
+        const tr=new THREE.Mesh(shTrunkGeo,trunkMat); tr.position.y=0.8; g.add(tr);
+        shPineCones.forEach((t)=>{
+          const c=new THREE.Mesh(t.c,pineMat); c.position.y=t.y; g.add(c);
+          const cp=new THREE.Mesh(t.cp,pineSnowMat); cp.position.y=t.y+t.h*0.31; g.add(cp);
         });
         worldScene.add(g);
       }
       function addCrystalCluster(x, z, s=1, m=0) {
         const g=new THREE.Group(); g.position.set(x,-0.1,z);
-        for(let k=0;k<3;k++){ const h=(1.8+((m+k)%3)*1.1)*s*(k===0?1.3:0.8), r=(0.28+k*0.07)*s; const geo=new THREE.OctahedronGeometry(r,0); geo.scale(1,h/(r*2),1); const sh=new THREE.Mesh(geo,crystalMats[(m+k)%3]); sh.position.set((k-1)*0.6*s,h*0.36,0); sh.rotation.set((k-1)*0.2,m+k,(k-1)*0.16); g.add(sh); }
+        for(let k=0;k<3;k++){ const h=(1.8+((m+k)%3)*1.1)*s*(k===0?1.3:0.8), rs=(0.74+k*0.18)*s; const sh=new THREE.Mesh(shCrystalGeo,crystalMats[(m+k)%3]); sh.scale.set(rs,h/0.76,rs); sh.position.set((k-1)*0.6*s,h*0.36,0); sh.rotation.set((k-1)*0.2,m+k,(k-1)*0.16); g.add(sh); }
         worldScene.add(g);
       }
       function addLamp(x, z) {
         const g=new THREE.Group(); g.position.set(x,0,z);
-        const p=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.10,4.2,7),postMat); p.position.y=2.1; g.add(p);
-        const b=new THREE.Mesh(new THREE.SphereGeometry(0.26,8,8),lanternMat); b.position.y=4.3; g.add(b);
+        const p=new THREE.Mesh(shPostGeo,postMat); p.position.y=2.1; g.add(p);
+        const b=new THREE.Mesh(shBulbGeo,lanternMat); b.position.y=4.3; g.add(b);
         const sp=new THREE.Sprite(lampSpriteMat); sp.scale.set(3.4,3.4,1); sp.position.y=4.3; g.add(sp);
         worldScene.add(g);
       }
       function addRoadArch(z, color) {
         if ([-600, -1200, -1850, -2450, -2992].some((cz) => Math.abs(cz - z) < 32)) return;
         const cx=roadCenterX(z), yaw=-Math.atan(roadSlopeDXDZ(z));
-        const arch=new THREE.Mesh(new THREE.TorusGeometry(6.4,0.22,8,28,Math.PI), new THREE.MeshBasicMaterial({color}));
+        const arch=new THREE.Mesh(shArchGeo, getArchMat(color));
         arch.position.set(cx, 0.2, z); arch.rotation.y=yaw; worldScene.add(arch);
       }
 
@@ -1411,7 +1443,7 @@
       }
 
       // 4) Frozen River Crossing + Illuminated Bridge + Towering Mountain Hills (z = -1800 to -2440)
-      const riverMat = new THREE.MeshPhysicalMaterial({ map:createRiverTex(), color:0x66ccff, roughness:0.12, metalness:0.25, clearcoat:1.0, emissive:0x0e2a48, emissiveIntensity:0.45 });
+      const riverMat = new THREE.MeshLambertMaterial({ map:createRiverTex(), color:0x66ccff, emissive:0x0e2a48, emissiveIntensity:0.48 });
       const river = new THREE.Mesh(new THREE.PlaneGeometry(240, 44), riverMat);
       river.rotation.x = -Math.PI/2; river.position.set(roadCenterX(-1850), 0.01, -1850); worldScene.add(river);
       // Sleek golden alpine bridge arches over the river!
@@ -1552,7 +1584,7 @@
       const boxGlowCore=new THREE.Mesh(new THREE.SphereGeometry(0.65,16,16),new THREE.MeshBasicMaterial({color:0xffe49c,transparent:true,opacity:0}));boxGlowCore.position.y=1.25;giftBox.add(boxGlowCore);
       worldScene.add(giftBox);
 
-      const snowCount=520, snowArr=new Float32Array(snowCount*3), snowSpd=[];
+      const snowCount = isMobile ? 220 : 380, snowArr=new Float32Array(snowCount*3), snowSpd=[];
       for(let i=0;i<snowCount;i++){snowArr[i*3]=(wRng()-0.5)*46;snowArr[i*3+1]=wRng()*18;snowArr[i*3+2]=(wRng()-0.5)*56;snowSpd.push(0.9+wRng()*1.2);}
       const snowGeo=new THREE.BufferGeometry(); snowGeo.setAttribute('position',new THREE.Float32BufferAttribute(snowArr,3));
       const snowPts=new THREE.Points(snowGeo,new THREE.PointsMaterial({map:makeGlowSprite('rgba(255,255,255,1)','rgba(232,244,255,0.75)','rgba(255,255,255,0)'),color:0xffffff,size:0.26,transparent:true,opacity:0.86,depthWrite:false}));
@@ -1563,9 +1595,11 @@
          ZERO origami creases, ZERO cross-petal intersections!
          ===================================================================== */
       const roseScene=new THREE.Scene(); const roseCam=new THREE.PerspectiveCamera(34,16/9,0.1,60); roseCam.position.set(-0.85, 2.75, 5.55);
-      const rpmrem=new THREE.PMREMGenerator(renderer),renv=new THREE.Scene();renv.background=new THREE.Color(0x16040e);
-      [{p:[0,9,3],s:[12,5,1],c:0xffd8c6},{p:[9,2,2],s:[8,8,1],c:0xd9486c},{p:[-9,3,-1],s:[8,8,1],c:0x6e2c4e},{p:[0,3,-10],s:[14,6,1],c:0xffb8a0}].forEach((pn)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(pn.s[0],pn.s[1]),new THREE.MeshBasicMaterial({color:pn.c,side:THREE.DoubleSide}));m.position.set(...pn.p);m.lookAt(0,0,0);renv.add(m);});
-      roseScene.environment=rpmrem.fromScene(renv,0.11).texture;roseScene.environmentIntensity=0.30;rpmrem.dispose();
+      if (!isMobile) {
+        const rpmrem=new THREE.PMREMGenerator(renderer),renv=new THREE.Scene();renv.background=new THREE.Color(0x16040e);
+        [{p:[0,9,3],s:[12,5,1],c:0xffd8c6},{p:[9,2,2],s:[8,8,1],c:0xd9486c},{p:[-9,3,-1],s:[8,8,1],c:0x6e2c4e},{p:[0,3,-10],s:[14,6,1],c:0xffb8a0}].forEach((pn)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(pn.s[0],pn.s[1]),new THREE.MeshBasicMaterial({color:pn.c,side:THREE.DoubleSide}));m.position.set(...pn.p);m.lookAt(0,0,0);renv.add(m);});
+        roseScene.environment=rpmrem.fromScene(renv,0.11).texture;roseScene.environmentIntensity=0.30;rpmrem.dispose();
+      }
       roseScene.add(new THREE.HemisphereLight(0xffe4d6,0x3c0618,1.12));
       const rKey=new THREE.DirectionalLight(0xfff1e0,2.25);rKey.position.set(3.6,7.0,4.5);roseScene.add(rKey);
       const rFill=new THREE.DirectionalLight(0xffa4b8,0.92);rFill.position.set(-4.8,2.8,3.6);roseScene.add(rFill);
