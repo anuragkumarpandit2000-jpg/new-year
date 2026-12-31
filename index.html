@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 • For Annushree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --gold: #f2d291;
+      --gold-deep: #b88a44;
+      --rose-blush: #ff8aa8;
+      --rose-crimson: #c21849;
+      --ivory: #fff8f0;
+      --parchment-a: #fffaf3;
+      --parchment-b: #f6e8d8;
+      --ink: #2a1019;
+      --ink-soft: #59313f;
+      --font-display: 'Cinzel', 'Bahnschrift', 'Palatino Linotype', Georgia, serif;
+      --font-script: 'Great Vibes', 'Gabriola', 'Segoe Script', 'Lucida Calligraphy', cursive;
+      --font-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI Variable Display', 'Segoe UI', sans-serif;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #06060f; color: var(--ivory); font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased; user-select: none; touch-action: none;
+    }
+
+    .viewport-shell {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #18142b 0%, #090814 55%, #030308 100%);
+    }
+
+    .stage-16x9 {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9; overflow: hidden; container-type: size;
+      background: #080b1c; box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72);
+    }
+    @media (max-aspect-ratio: 11/10) {
+      .stage-16x9 { width: 100vw; height: 100vh; aspect-ratio: auto; }
+    }
+
+    #main-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; }
+    #main-canvas.hovering-interact { cursor: pointer; }
+
+    /* Dynamic radial speed motion-blur edge vignette (scales cleanly with speed!) */
+    #speed-blur-overlay {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      -webkit-mask-image: radial-gradient(ellipse 56% 52% at 50% 54%, transparent 48%, rgba(0,0,0,0.85) 86%, #000 100%);
+      mask-image: radial-gradient(ellipse 56% 52% at 50% 54%, transparent 48%, rgba(0,0,0,0.85) 86%, #000 100%);
+      transition: opacity 0.14s linear;
+    }
+
+    #world-blur-bg {
+      position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover;
+      z-index: 0; opacity: 0; filter: blur(16px) brightness(0.42) saturate(1.06);
+      transform: scale(1.05); pointer-events: none; transition: opacity 0.85s var(--smooth);
+    }
+    #world-blur-bg.visible { opacity: 1; }
+    .stage-16x9[data-act="lifafa"] #main-canvas,
+    .stage-16x9[data-act="letter"] #main-canvas,
+    .stage-16x9[data-act="outro"] #main-canvas { opacity: 0; pointer-events: none; }
+    .stage-16x9[data-act="rose"] #main-canvas { z-index: 3; }
+
+    .mood-veil {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+      transition: opacity 0.85s var(--smooth);
+      background: radial-gradient(ellipse 56% 68% at 68% 48%, rgba(160,26,66,0.28) 0%, rgba(36,9,26,0.52) 55%, rgba(8,4,14,0.82) 100%);
+    }
+    .stage-16x9[data-act="rose"] .mood-veil,
+    .stage-16x9[data-act="lifafa"] .mood-veil,
+    .stage-16x9[data-act="letter"] .mood-veil { opacity: 1; }
+
+    #fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+
+    .stage-frame {
+      position: absolute; inset: 2cqh 1.3cqw;
+      border: 1px solid rgba(242,210,145,0.16); border-radius: 1.5cqh;
+      pointer-events: none; z-index: 48; transition: opacity 0.8s ease;
+    }
+    .stage-16x9[data-act="outro"] .stage-frame { opacity: 0; }
+    .fc { position: absolute; width: 2.6cqh; height: 2.6cqh; border-color: rgba(242,210,145,0.46); border-style: solid; }
+    .fc.tl { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:1.5cqh; }
+    .fc.tr { top:-1px; right:-1px; border-width:2px 2px 0 0; border-top-right-radius:1.5cqh; }
+    .fc.bl { bottom:-1px; left:-1px; border-width:0 0 2px 2px; border-bottom-left-radius:1.5cqh; }
+    .fc.br { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:1.5cqh; }
+
+    .top-controls { position: absolute; top: 3.4cqh; right: 2.5cqw; z-index: 68; display: flex; align-items: center; gap: 0.7cqw; }
+
+    .glass-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55cqw;
+      padding: 0.9cqh 1.4cqw; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(12,15,28,0.82);
+      color: var(--ivory); font-family: var(--font-sans); font-size: 1.56cqh; font-weight: 600;
+      letter-spacing: 0.04em; cursor: pointer;
+      transition: transform 0.28s var(--spring), background 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.26);
+    }
+    .glass-pill:hover { background: rgba(255,255,255,0.16); border-color: rgba(242,210,145,0.72); transform: translateY(-2px) scale(1.03); }
+    .glass-pill:active { transform: scale(0.95); }
+    .glass-pill.primary {
+      background: linear-gradient(135deg, rgba(196,24,72,0.92) 0%, rgba(126,12,48,0.95) 100%);
+      border-color: rgba(242,210,145,0.74);
+    }
+    .glass-pill.primary:hover { background: linear-gradient(135deg, rgba(218,36,88,0.96) 0%, rgba(148,18,56,0.96) 100%); }
+    .glass-pill svg { width: 2cqh; height: 2cqh; flex-shrink: 0; }
+
+    .word-anim { display: inline-block; opacity: 0; transform: translateY(20px) scale(0.88); transition: opacity 0.42s ease, transform 0.56s var(--spring); }
+    .word-anim.in { opacity: 1; transform: translateY(0) scale(1); }
+    .word-space { display: inline-block; width: 0.28em; }
+
+    .eyebrow-pill {
+      display: inline-flex; align-items: center; gap: 0.6cqw;
+      padding: 0.62cqh 1.35cqw; border-radius: 999px;
+      border: 1px solid rgba(242,210,145,0.42);
+      background: rgba(14,16,32,0.78);
+      font-size: 1.38cqh; font-weight: 600; letter-spacing: 0.20em;
+      text-transform: uppercase; color: var(--gold);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .eyebrow-dot { width: 0.54cqh; height: 0.54cqh; border-radius: 50%; background: var(--gold); }
+
+    .main-head {
+      font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+      color: #ffffff; letter-spacing: 0.08em; line-height: 1.06;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.58), 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .sub-cursive { font-family: var(--font-script); font-weight: 400; color: #fff0db; line-height: 1.18; text-shadow: 0 3px 16px rgba(0,0,0,0.56); }
+
+    .act-layer { position: absolute; inset: 0; z-index: 12; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.65s var(--smooth), visibility 0.65s; }
+    .act-layer.active { opacity: 1; visibility: visible; }
+
+    .loader-pill {
+      position: absolute; bottom: 5cqh; left: 50%; transform: translateX(-50%);
+      padding: 0.85cqh 1.8cqw; border-radius: 999px;
+      border: 1px solid rgba(242,210,145,0.45); background: rgba(12,15,28,0.86);
+      font-size: 1.55cqh; color: var(--gold); letter-spacing: 0.08em; z-index: 70; transition: opacity 0.5s ease;
+    }
+    .loader-pill.hidden { opacity: 0; pointer-events: none; }
+
+    /* ===========================
+       ACTS 1-3: FPS SNOW WORLD & 3KM BIOME DRIVE HUD
+       =========================== */
+    .world-title-badge {
+      position: absolute; top: 3.4cqh; left: 2.6cqw; max-width: 32cqw;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.4cqh; pointer-events: none;
+    }
+    .world-title-badge .main-head { font-size: 2.85cqh; letter-spacing: 0.09em; }
+    .world-title-badge .sub-cursive { font-size: 2.85cqh; color: var(--gold); margin-top: -0.3cqh; }
+
+    .world-mission-pill {
+      position: absolute; top: 3.4cqh; left: 50%; transform: translateX(-50%);
+      padding: 0.95cqh 1.95cqw; border-radius: 999px;
+      border: 1.5px solid rgba(242,210,145,0.60);
+      background: linear-gradient(135deg, rgba(20,16,38,0.90), rgba(76,12,38,0.90));
+      font-size: 1.72cqh; font-weight: 700; letter-spacing: 0.04em; color: #fff8ea;
+      white-space: nowrap; pointer-events: none;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.44), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+
+    .landmark-toast {
+      position: absolute; top: 9.8cqh; left: 50%; transform: translateX(-50%) translateY(-10px);
+      padding: 0.65cqh 1.45cqw; border-radius: 999px;
+      border: 1px solid rgba(242,210,145,0.48); background: rgba(12,15,28,0.72);
+      font-size: 1.45cqh; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase;
+      opacity: 0; pointer-events: none; transition: opacity 0.45s ease, transform 0.45s var(--spring);
+    }
+    .landmark-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .minimap-wrap {
+      position: absolute; top: 10.2cqh; right: 2.5cqw;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5cqh;
+      pointer-events: auto; cursor: pointer; z-index: 25;
+    }
+    .minimap-ring {
+      width: 22.5cqh; height: 22.5cqh; border-radius: 50%; padding: 3px;
+      background: linear-gradient(145deg, rgba(242,210,145,0.72), rgba(255,255,255,0.22));
+      box-shadow: 0 14px 34px rgba(0,0,0,0.52); transition: transform 0.28s var(--spring);
+    }
+    .minimap-wrap:hover .minimap-ring { transform: scale(1.05); }
+    #minimap-canvas { width: 100%; height: 100%; border-radius: 50%; display: block; background: #0c1226; }
+    .minimap-cap { padding: 0.35cqh 0.9cqw; border-radius: 999px; background: rgba(10,14,28,0.72); border: 1px solid rgba(255,255,255,0.2); font-size: 1.15cqh; font-weight: 600; letter-spacing: 0.06em; color: var(--gold); white-space: nowrap; }
+
+    .fullmap-overlay {
+      position: absolute; inset: 0; z-index: 55;
+      background: rgba(8, 8, 22, 0.80); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.45s var(--smooth), visibility 0.45s;
+    }
+    .fullmap-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .fullmap-card {
+      width: 78cqw; height: 76cqh; border-radius: 2.2cqh;
+      background: linear-gradient(155deg, rgba(18,22,44,0.96), rgba(32,12,30,0.96));
+      border: 1.5px solid rgba(242,210,145,0.48);
+      box-shadow: 0 32px 90px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.24);
+      display: grid; grid-template-columns: 56% 44%; overflow: hidden; padding: 2.6cqh 2.4cqw; gap: 2cqw;
+    }
+    #fullmap-canvas { width: 100%; height: 100%; border-radius: 1.4cqh; background: radial-gradient(circle at 50% 50%, #152142 0%, #0a1024 100%); border: 1px solid rgba(242,210,145,0.32); display: block; }
+    .fullmap-info { display: flex; flex-direction: column; justify-content: space-between; gap: 1.2cqh; }
+    .fullmap-info .main-head { font-size: 3.4cqh; letter-spacing: 0.08em; }
+    .fullmap-info .sub-cursive { font-size: 3.2cqh; color: var(--gold); margin-top: -0.6cqh; }
+    .place-list { display: flex; flex-direction: column; gap: 0.95cqh; }
+    .place-row { display: flex; align-items: center; gap: 0.85cqw; padding: 0.85cqh 1.05cqw; border-radius: 1cqh; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); font-size: 1.52cqh; color: rgba(255,245,235,0.88); }
+    .place-row.visited { border-color: rgba(242,210,145,0.58); background: rgba(242,210,145,0.12); }
+    .place-dot { width: 1.1cqh; height: 1.1cqh; border-radius: 50%; flex-shrink: 0; }
+    .place-km { margin-left: auto; font-size: 1.3cqh; color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .fullmap-btns { display: flex; gap: 0.9cqw; align-items: center; }
+
+    .fps-dot { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; border-radius: 50%; transform: translate(-50%, -50%); background: rgba(255,248,236,0.52); border: 1px solid rgba(0,0,0,0.32); pointer-events: none; transition: opacity 0.4s ease; }
+    .fps-dot.hidden { opacity: 0; }
+
+    .gta-speedo {
+      position: absolute; bottom: 4.5cqh; left: 50%; transform: translateX(-50%);
+      display: none; flex-direction: column; align-items: center; gap: 0.6cqh;
+      padding: 1.0cqh 2.0cqw; border-radius: 1.8cqh;
+      border: 1px solid rgba(242,210,145,0.44); background: rgba(8,10,20,0.86);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.22);
+      pointer-events: none; min-width: 24cqw;
+    }
+    .gta-speedo.show { display: flex; }
+    .speedo-top { display: flex; align-items: baseline; gap: 0.85cqw; }
+    .speed-num { font-family: var(--font-display); font-size: 3.5cqh; font-weight: 800; color: #ffffff; line-height: 1; font-variant-numeric: tabular-nums; }
+    .speed-unit { font-size: 1.3cqh; font-weight: 700; letter-spacing: 0.14em; color: var(--gold); }
+    .speed-sep { width: 1px; height: 2.5cqh; background: rgba(255,255,255,0.25); }
+    .dist-val { font-size: 1.6cqh; font-weight: 600; color: #ffe7c4; font-variant-numeric: tabular-nums; }
+    .km-bar-bg { width: 100%; height: 5px; border-radius: 5px; background: rgba(255,255,255,0.16); overflow: hidden; }
+    .km-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff7a99, #f2d291); border-radius: 5px; transition: width 0.12s linear; }
+
+    .joystick-zone { position: absolute; bottom: 4.5cqh; left: 3.0cqw; width: 17cqh; height: 17cqh; border-radius: 50%; background: rgba(18,22,40,0.62); border: 1.5px solid rgba(255,255,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.26); pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center; transition: opacity 0.25s ease, visibility 0.25s; }
+    .joystick-zone.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .steer-row { position: absolute; bottom: 4.5cqh; left: 2.8cqw; display: none; align-items: center; gap: 0.9cqw; pointer-events: auto; }
+    .steer-row.show { display: flex; }
+    .steer-btn { width: 10.6cqh; height: 9.2cqh; border-radius: 1.4cqh; border: 1.5px solid rgba(255,255,255,0.32); background: rgba(12,16,30,0.84); color: #fff8f0; font-family: var(--font-sans); font-size: 2.6cqh; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15cqh; touch-action: none; box-shadow: 0 10px 24px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.22); }
+    .steer-btn.pressed { transform: scale(0.92); filter: brightness(1.22); border-color: rgba(242,210,145,0.75); }
+    .joystick-ring { position: absolute; inset: 1.4cqh; border-radius: 50%; border: 1px dashed rgba(242,210,145,0.34); pointer-events: none; }
+    .joystick-knob { width: 6.8cqh; height: 6.8cqh; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6e6 0%, #f2d291 58%, #b88a44 100%); box-shadow: 0 6px 18px rgba(0,0,0,0.48), inset 0 1.5px 2px rgba(255,255,255,0.72); pointer-events: none; transition: transform 0.08s ease-out; }
+    .joystick-hint { position: absolute; bottom: -2.8cqh; left: 50%; transform: translateX(-50%); font-size: 1.2cqh; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,245,232,0.78); white-space: nowrap; pointer-events: none; }
+
+    .world-actions { position: absolute; bottom: 4.5cqh; right: 2.8cqw; display: flex; flex-direction: column; align-items: flex-end; gap: 1.15cqh; pointer-events: auto; }
+    .context-cta { padding: 1.38cqh 2.1cqw; font-size: 1.88cqh; font-weight: 700; display: none; animation: popInBtn 0.42s var(--spring) both; }
+    .context-cta.show { display: inline-flex; }
+    .cta-dot { width: 1.02cqh; height: 1.02cqh; border-radius: 50%; background: var(--gold); animation: softPulse 1.6s ease-in-out infinite; }
+    .pedal-row { display: none; align-items: center; gap: 0.85cqw; }
+    .pedal-row.show { display: flex; }
+    .pedal-btn { width: 10.6cqh; height: 9.2cqh; border-radius: 1.4cqh; border: 1.5px solid rgba(255,255,255,0.32); background: rgba(12,16,30,0.84); color: #fff8f0; font-family: var(--font-sans); font-size: 1.42cqh; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25cqh; touch-action: none; box-shadow: 0 10px 24px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.22); }
+    .pedal-btn.gas { background: linear-gradient(155deg, rgba(196,24,72,0.86), rgba(118,12,44,0.92)); border-color: rgba(242,210,145,0.72); }
+    .pedal-btn.pressed { transform: scale(0.92); filter: brightness(1.22); }
+
+    /* Celebration, Rose, Lifafa, Letter, Outro */
+    #act-celebration { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqh; padding-bottom: 6cqh; background: radial-gradient(circle at 50% 44%, rgba(56,16,38,0.52) 0%, rgba(8,6,18,0.78) 68%); backdrop-filter: blur(11px); -webkit-backdrop-filter: blur(11px); }
+    #act-celebration.active { pointer-events: auto; }
+    #act-celebration .main-head { font-size: 7.4cqh; letter-spacing: 0.08em; text-align: center; }
+    #act-celebration .main-head .gold-year { color: var(--gold); font-size: 8.6cqh; display: block; letter-spacing: 0.14em; }
+    .year-roller { display: inline-flex; align-items: center; justify-content: center; gap: 0.12em; padding: 0.04em 0.24em; margin-top: 0.6cqh; border-radius: 1.6cqh; border: 1.5px solid rgba(242,210,145,0.42); background: linear-gradient(180deg, rgba(32,12,28,0.68), rgba(14,8,22,0.82)); box-shadow: 0 18px 46px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.22); }
+    .digit-fixed { display: inline-block; line-height: 1.08; color: var(--gold); }
+    .digit-slot { display: inline-block; position: relative; width: 0.72em; height: 1.08em; overflow: hidden; vertical-align: top; }
+    .digit-strip { display: flex; flex-direction: column; transform: translateY(0%); transition: transform 1.25s cubic-bezier(0.22, 1.38, 0.42, 1); will-change: transform; }
+    .digit-strip.rolled { transform: translateY(-50%); }
+    .digit-strip span { display: block; height: 1.08em; line-height: 1.08em; text-align: center; }
+    .digit-strip .d-old { color: rgba(255, 224, 212, 0.68); }
+    .digit-strip .d-new { color: #ffe59e; text-shadow: 0 0 20px rgba(242,210,145,0.52); }
+    #act-celebration .sub-cursive { font-size: 5.7cqh; color: #fff2dc; margin-top: -0.4cqh; }
+    .celeb-actions { position: absolute; bottom: 6.2cqh; display: flex; align-items: center; gap: 1.2cqw; }
+
+    .rose-editorial { position: absolute; left: 6cqw; top: 50%; transform: translateY(-50%); width: 40cqw; display: flex; flex-direction: column; align-items: flex-start; gap: 1.7cqh; pointer-events: auto; }
+    .rose-editorial .main-head { font-size: 6.3cqh; letter-spacing: 0.06em; }
+    .rose-editorial .sub-cursive { font-size: 5.5cqh; color: #ffe7d0; margin-top: -0.3cqh; }
+    .rose-intro { font-family: var(--font-serif); font-size: 2.75cqh; line-height: 1.42; color: rgba(255,245,236,0.88); max-width: 34cqw; font-weight: 500; }
+    .rose-hint { position: absolute; bottom: 4.5cqh; right: 4cqw; padding: 0.85cqh 1.4cqw; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(14,6,20,0.48); backdrop-filter: blur(12px); font-size: 1.5cqh; letter-spacing: 0.08em; color: rgba(255,240,224,0.82); }
+
+    #act-lifafa { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqh; }
+    #act-lifafa.active { pointer-events: auto; }
+    .lifafa-header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.6cqh; margin-top: -1.8cqh; }
+    .lifafa-header .main-head { font-size: 4.9cqh; letter-spacing: 0.10em; }
+    .lifafa-header .sub-cursive { font-size: 4.5cqh; color: var(--gold); }
+    .envelope-arena { perspective: 1400px; display: flex; align-items: center; justify-content: center; }
+    .envelope-wrap { position: relative; width: 44cqw; height: 49cqh; transform-style: preserve-3d; cursor: pointer; animation: envelopeFloat 4.8s ease-in-out infinite; transition: transform 0.25s ease-out; }
+    .envelope-wrap.opening { animation: none; cursor: default; }
+    .env-shadow { position: absolute; left:8%; right:8%; bottom:-5.5cqh; height:5cqh; border-radius:50%; background: radial-gradient(ellipse at center, rgba(0,0,0,0.62) 0%, transparent 72%); filter: blur(8px); pointer-events:none; }
+    .env-base { position: absolute; inset: 0; border-radius: 1.4cqh; background: radial-gradient(circle at 25% 20%, rgba(255,255,255,0.85), transparent 55%), linear-gradient(155deg, #fff9f2 0%, #f4e4d3 52%, #e9d2bd 100%); box-shadow: 0 26px 70px rgba(0,0,0,0.58), inset 0 0 0 1px rgba(255,255,255,0.9), inset 0 0 0 2.5px rgba(184,138,68,0.35); }
+    .env-foil-border { position: absolute; inset: 2.2cqh 1.4cqw; border: 1px solid rgba(184,138,68,0.42); border-radius: 0.7cqh; pointer-events:none; z-index:6; }
+    .env-letter-peek { position: absolute; left:5%; right:5%; top:8%; bottom:8%; border-radius: 1cqh; background: linear-gradient(180deg, #fffdf9 0%, #f7ece0 100%); border: 1px solid rgba(184,138,68,0.48); box-shadow: 0 8px 28px rgba(42,16,25,0.18); z-index: 3; display: flex; flex-direction: column; align-items: center; padding-top: 6cqh; opacity: 0; transition: transform 0.92s var(--smooth), opacity 0.25s ease; }
+    .env-letter-peek .peek-kicker { font-family: var(--font-display); font-size: 1.5cqh; letter-spacing: 0.24em; color: var(--gold-deep); text-transform: uppercase; }
+    .env-letter-peek .peek-title { font-family: var(--font-script); font-size: 5cqh; color: var(--rose-crimson); margin-top: 0.8cqh; }
+    .env-letter-peek .peek-lines { width:62%; margin-top:2cqh; display:flex; flex-direction:column; gap:1.2cqh; }
+    .env-letter-peek .peek-lines span { display:block; height:2px; border-radius:2px; background: linear-gradient(90deg, transparent, rgba(184,138,68,0.42), transparent); }
+    .envelope-wrap.opening .env-letter-peek { opacity: 1; transform: translateY(-48%) scale(1.03); }
+    .env-pocket { position:absolute; inset:0; border-radius:1.4cqh; overflow:hidden; z-index:4; pointer-events:none; }
+    .env-side-left { position:absolute; inset:0; clip-path: polygon(0 0, 52% 52%, 0 100%); background: linear-gradient(115deg, #f3e2d0, #ead3bd); }
+    .env-side-right { position:absolute; inset:0; clip-path: polygon(100% 0, 48% 52%, 100% 100%); background: linear-gradient(245deg, #f3e2d0, #e5ccb4); }
+    .env-bottom { position:absolute; inset:0; clip-path: polygon(0 100%, 50% 47%, 100% 100%); background: linear-gradient(180deg, #fff5e9, #ecd6c0); filter: drop-shadow(0 -2px 6px rgba(68,28,38,0.14)); }
+    .env-address { position:absolute; left:0; right:0; bottom:3.6cqh; z-index:7; text-align:center; pointer-events:none; display:flex; flex-direction:column; align-items:center; gap:0.2cqh; }
+    .env-address .to-label { font-family:var(--font-display); font-size:1.25cqh; font-weight:700; letter-spacing:0.26em; color:var(--gold-deep); text-transform:uppercase; }
+    .env-address .to-name { font-family:var(--font-script); font-size:5.9cqh; color:var(--ink); line-height:1.08; }
+    .env-address .from-line { font-family:var(--font-serif); font-size:2.0cqh; font-style:italic; color:var(--ink-soft); font-weight:600; }
+    .env-stamp { position:absolute; bottom:3.4cqh; right:2.2cqw; width:5.6cqw; height:7.8cqh; z-index:11; border-radius:0.45cqh; background: linear-gradient(155deg, #fff8f0, #f0dbc4); border: 1.5px dashed rgba(184,138,68,0.76); box-shadow: 0 3px 10px rgba(42,16,25,0.14); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.2cqh; transform: rotate(3.5deg); pointer-events:none; }
+    .env-stamp .stamp-year { font-family:var(--font-display); font-size:1.25cqh; font-weight:700; letter-spacing:0.1em; color:var(--rose-crimson); }
+    .env-stamp .stamp-sub { font-size:0.88cqh; font-weight:600; letter-spacing:0.12em; color:var(--gold-deep); text-transform:uppercase; }
+    .env-flap { position:absolute; top:0; left:0; width:100%; height:51%; transform-origin:top center; transform-style:preserve-3d; transition:transform 0.78s var(--smooth); z-index:9; }
+    .env-flap-face { position:absolute; inset:0; clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(180deg, #fffaf4 0%, #f1dec9 72%, #e6ccb0 100%); filter: drop-shadow(0 8px 14px rgba(34,10,22,0.22)); backface-visibility:hidden; }
+    .env-flap-back { position:absolute; inset:0; clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(180deg, #9a143c 0%, #6b0c29 100%); transform: rotateX(180deg); backface-visibility:hidden; }
+    .envelope-wrap.opening .env-flap { transform: rotateX(176deg); z-index:2; }
+    .wax-seal { position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); width:11.2cqh; height:11.2cqh; border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%; background: radial-gradient(circle at 32% 28%, #d92659 0%, #9b0c34 55%, #5c041d 100%); box-shadow: 0 10px 26px rgba(42,4,16,0.50), inset 0 2px 4px rgba(255,190,206,0.45), inset 0 -4px 8px rgba(30,2,10,0.60); z-index:12; display:flex; align-items:center; justify-content:center; border:none; cursor:pointer; transition: transform 0.35s var(--spring), opacity 0.4s ease; }
+    .wax-seal::before { content:''; position:absolute; inset:1.2cqh; border-radius:50%; border:1.5px solid rgba(242,210,145,0.74); }
+    .wax-seal-monogram { display:flex; flex-direction:column; align-items:center; color:var(--gold); font-family:var(--font-display); font-weight:800; font-size:4cqh; line-height:1; }
+    .wax-seal-heart { font-size:1.45cqh; margin-top:-0.2cqh; color:#ffcbd7; }
+    .envelope-wrap:hover:not(.opening) .wax-seal { transform:translate(-50%,-50%) scale(1.08); }
+    .envelope-wrap.opening .wax-seal { transform:translate(-50%,-50%) scale(1.28) rotate(12deg); opacity:0; pointer-events:none; }
+    .lifafa-btn-row { display:flex; align-items:center; gap:1.1cqw; }
+
+    #act-letter { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2.6cqh 3cqw 2.4cqh; gap:1.5cqh; }
+    #act-letter.active { pointer-events:auto; }
+    .letter-stage-head { text-align:center; flex-shrink:0; }
+    .letter-stage-head .main-head { font-size:4.0cqh; letter-spacing:0.10em; }
+    .letter-stage-head .sub-cursive { font-size:3.6cqh; color:var(--gold); }
+    .letter-glass-shell { width:88cqw; flex:1 1 auto; min-height:0; max-height:70cqh; padding:1.05cqh; border-radius:2.1cqh; background: rgba(255,255,255,0.13); border: 1.5px solid rgba(255,255,255,0.28); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); box-shadow: 0 28px 80px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.34); transform: translateY(32px) scale(0.94); opacity:0; transition: transform 0.8s var(--spring), opacity 0.6s ease; }
+    #act-letter.active .letter-glass-shell { transform: translateY(0) scale(1); opacity:1; }
+    .letter-paper { width:100%; height:100%; border-radius:1.5cqh; background: radial-gradient(circle at 12% 10%, rgba(255,232,235,0.46), transparent 40%), radial-gradient(circle at 92% 88%, rgba(242,210,145,0.28), transparent 45%), linear-gradient(155deg, var(--parchment-a) 0%, var(--parchment-b) 100%); color:var(--ink); border: 1px solid rgba(184,138,68,0.52); position:relative; display:grid; grid-template-columns: 38.2% 61.8%; overflow:hidden; }
+    .letter-paper::before { content:''; position:absolute; inset:1.05cqh 0.8cqw; border:1px solid rgba(184,138,68,0.30); border-radius:1cqh; pointer-events:none; }
+    .letter-left { padding:2.5cqh 2.0cqw 2.2cqh 2.1cqw; border-right: 1px solid rgba(184,138,68,0.32); display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; gap:1.15cqh; background: linear-gradient(180deg, rgba(162,22,62,0.04) 0%, rgba(184,138,68,0.06) 100%); }
+    .crest-wrap { display:flex; flex-direction:column; align-items:center; gap:0.35cqh; }
+    .crest-rose-svg { width:7.0cqh; height:7.0cqh; filter: drop-shadow(0 5px 10px rgba(130,14,48,0.22)); }
+    .crest-badge { font-family:var(--font-display); font-size:1.32cqh; font-weight:700; letter-spacing:0.20em; color:var(--rose-crimson); text-transform:uppercase; }
+    .crest-sub { font-family:var(--font-serif); font-size:1.8cqh; font-style:italic; color:var(--ink-soft); font-weight:600; }
+    .shayari-stack { width:100%; display:flex; flex-direction:column; gap:1.15cqh; }
+    .shayari-box { padding:1.15cqh 0.9cqw; border-radius:0.95cqh; background: rgba(255,255,255,0.65); border: 1px solid rgba(184,138,68,0.42); box-shadow: 0 4px 12px rgba(58,16,30,0.06); font-family:var(--font-serif); font-size:1.80cqh; font-style:italic; font-weight:600; line-height:1.40; color:#421423; }
+    .spidy-heart-badge { width:100%; padding:1.35cqh 1.0cqw; border-radius:1.05cqh; background: linear-gradient(135deg, #6b0d2a 0%, #44081c 100%); color:#fff6ed; border:1px solid rgba(242,210,145,0.66); box-shadow: 0 10px 24px rgba(58,8,24,0.28); display:flex; flex-direction:column; align-items:center; gap:0.4cqh; }
+    .heart-middle-icon { font-size:2.25cqh; color:#ff7a99; animation:heartbeat 1.7s ease-in-out infinite; }
+    .spidy-quote { font-family:var(--font-serif); font-size:2.02cqh; font-style:italic; font-weight:600; line-height:1.24; color:#fff5e6; }
+    .spidy-tag { font-family:var(--font-display); font-size:1.18cqh; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; }
+    .letter-right { padding:2.5cqh 2.8cqw 2.2cqh 2.6cqw; display:flex; flex-direction:column; justify-content:space-between; gap:1.0cqh; overflow-y:auto; }
+    .letter-greeting { font-family:var(--font-script); font-size:4.7cqh; color:var(--rose-crimson); line-height:1.06; }
+    .letter-body { display:flex; flex-direction:column; gap:1.28cqh; font-family:var(--font-serif); font-size:2.42cqh; line-height:1.41; color:var(--ink); font-weight:500; }
+    .letter-body strong { font-weight:700; color:#6b0d2a; }
+    .letter-body em.highlight { font-style:italic; font-weight:700; color:#8f1439; }
+    .letter-signoff-row { display:flex; align-items:flex-end; justify-content:space-between; gap:1.4cqw; padding-top:1.05cqh; border-top:1px solid rgba(184,138,68,0.34); }
+    .remember-note { font-size:1.72cqh; font-weight:700; color:#6b0d2a; }
+    .signature-block { text-align:right; flex-shrink:0; }
+    .sig-pre { font-family:var(--font-serif); font-size:1.85cqh; font-style:italic; color:var(--ink-soft); }
+    .sig-name { font-family:var(--font-script); font-size:4.4cqh; line-height:1; color:var(--rose-crimson); }
+    .letter-actions { display:flex; align-items:center; justify-content:center; gap:1.1cqw; flex-shrink:0; }
+
+    #act-outro { z-index:40; background:#040308; display:flex; flex-direction:column; align-items:center; justify-content:center; transition: opacity 0.9s var(--smooth), background 1.4s ease, visibility 0.9s; }
+    #act-outro.active { pointer-events:auto; }
+    #act-outro.pure-black { background:#000000; }
+    .wish-stage { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 10cqw; gap:1.8cqh; opacity:0; transform: translateY(18px) scale(0.96); transition: opacity 0.72s var(--smooth), transform 0.72s var(--smooth); pointer-events:none; }
+    .wish-stage.visible { opacity:1; transform: translateY(0) scale(1); }
+    .wish-stage .main-head { font-size:5.8cqh; letter-spacing:0.10em; color:#ffffff; }
+    .wish-stage .sub-cursive { font-size:5.0cqh; color:var(--gold); }
+    .bye-stage { position:absolute; inset:0; background:#000000; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2.0cqh; opacity:0; transition: opacity 1.1s ease; pointer-events:none; }
+    .bye-stage.visible { opacity:1; pointer-events:auto; }
+    .bye-word { font-family:var(--font-display); font-size:7.6cqh; font-weight:700; letter-spacing:0.42em; padding-left:0.42em; color:#ffffff; opacity:0; transform: translateY(10px); transition: opacity 0.9s ease, transform 0.9s var(--smooth); }
+    .bye-word.show { opacity:1; transform: translateY(0); }
+    .bye-sub { font-family:var(--font-script); font-size:4.2cqh; color: rgba(242,210,145,0.85); opacity:0; transition: opacity 0.9s ease; }
+    .bye-sub.show { opacity:1; }
+    .smile-svg { width:22cqh; height:15cqh; margin-top:-1cqh; }
+    .smile-dot { fill:#fff8f0; opacity:0; transform-box:fill-box; transform-origin:center; transform: scale(0.4); transition: opacity 0.6s ease, transform 0.7s var(--spring); }
+    .smile-dot.show { opacity:1; transform: scale(1); }
+    .smile-arc { fill:none; stroke:#fff8f0; stroke-width:7.5; stroke-linecap:round; stroke-dasharray:160; stroke-dashoffset:160; transition: stroke-dashoffset 1.25s cubic-bezier(0.32,0.95,0.35,1); }
+    .smile-arc.show { stroke-dashoffset:0; }
+    .replay-ending-btn { position:absolute; bottom:6cqh; opacity:0; pointer-events:none; transition: opacity 0.9s ease, transform 0.28s var(--spring); }
+    .replay-ending-btn.show { opacity:0.82; pointer-events:auto; }
+    .replay-ending-btn:hover { opacity:1; }
+
+    @keyframes softPulse { 0%,100%{transform:scale(1);opacity:0.88;} 50%{transform:scale(1.38);opacity:1;} }
+    @keyframes popInBtn { from{opacity:0;transform:translateY(14px) scale(0.9);} to{opacity:1;transform:translateY(0) scale(1);} }
+    @keyframes envelopeFloat { 0%,100%{transform:translateY(0) rotateZ(-0.4deg);} 50%{transform:translateY(-1.2cqh) rotateZ(0.4deg);} }
+    @keyframes heartbeat { 0%,100%{transform:scale(1);} 14%{transform:scale(1.22);} 28%{transform:scale(1);} 42%{transform:scale(1.16);} 70%{transform:scale(1);} }
+  </style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main class="stage-16x9" id="stage" data-act="world">
+      <img id="world-blur-bg" alt="" aria-hidden="true" />
+      <canvas id="main-canvas" aria-label="Interactive 3D New Year World"></canvas>
+      <!-- Dynamic Radial Edge Motion Blur while driving fast! -->
+      <div id="speed-blur-overlay" aria-hidden="true"></div>
+      <div class="mood-veil" aria-hidden="true"></div>
+      <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+      <audio id="bg-music" loop preload="auto"></audio>
+
+      <div class="stage-frame" aria-hidden="true">
+        <span class="fc tl"></span><span class="fc tr"></span>
+        <span class="fc bl"></span><span class="fc br"></span>
+      </div>
+
+      <div class="top-controls">
+        <button class="glass-pill" id="sound-toggle" type="button" aria-label="Toggle music and sound">
+          <svg id="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span id="sound-label">Music On</span>
+        </button>
+      </div>
+
+      <div class="loader-pill" id="car-loader">Loading Lotus Emira GT4...</div>
+
+      <!-- ACTS 1-3: FPS SNOW WORLD + SEAMLESS 3KM MULTI-BIOME DRIVE -->
+      <section class="act-layer active" id="act-world" aria-label="Snow World Exploration">
+        <div class="world-title-badge">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span><span>2026 • 2027</span></div>
+          <h1 class="main-head" id="world-head" data-words="WINTER WONDERLAND"></h1>
+          <p class="sub-cursive" id="world-sub" data-words="Welcome to your snow drive, Annushree"></p>
+        </div>
+
+        <div class="world-mission-pill" id="mission-pill">Car mein baitho • Walk ahead (46m)</div>
+        <div class="landmark-toast" id="landmark-toast">0.00 km • Alpine Village</div>
+
+        <div class="minimap-wrap" id="minimap-wrap" role="button" tabindex="0" aria-label="Open full 3km route map">
+          <div class="minimap-ring">
+            <canvas id="minimap-canvas" width="220" height="220"></canvas>
+          </div>
+          <div class="minimap-cap">Tap Map • 3.00 KM</div>
+        </div>
+
+        <div class="fps-dot" id="fps-dot"></div>
+
+        <div class="joystick-zone" id="joystick-zone" aria-label="Movement joystick">
+          <div class="joystick-ring"></div>
+          <div class="joystick-knob" id="joystick-knob"></div>
+          <span class="joystick-hint" id="joystick-hint">Walk • WASD</span>
+        </div>
+
+        <div class="steer-row" id="steer-row" aria-label="Car steering buttons">
+          <button class="steer-btn" id="steer-left" type="button" aria-label="Steer Left"><span>&#9664;</span><span style="font-size:1.1cqh;opacity:0.75;">A</span></button>
+          <button class="steer-btn" id="steer-right" type="button" aria-label="Steer Right"><span>&#9654;</span><span style="font-size:1.1cqh;opacity:0.75;">D</span></button>
+        </div>
+
+        <div class="gta-speedo" id="gta-speedo">
+          <div class="speedo-top">
+            <span class="speed-num" id="speed-val">0</span>
+            <span class="speed-unit">KM/H</span>
+            <span class="speed-sep"></span>
+            <span class="dist-val" id="dist-val">0.00 / 3.00 KM</span>
+            <span class="speed-sep"></span>
+            <span class="dist-val" id="cp-val" style="color:var(--gold);">CP 0/5</span>
+          </div>
+          <div class="km-bar-bg"><div class="km-bar-fill" id="km-bar-fill"></div></div>
+        </div>
+
+        <div class="world-actions">
+          <button class="glass-pill context-cta primary" id="enter-car-btn" type="button">
+            <span class="cta-dot"></span><span>Car mein baitho</span>
+          </button>
+          <button class="glass-pill context-cta" id="auto-drive-btn" type="button">
+            <span id="auto-drive-label">Auto Drive 3km &rarr;</span>
+          </button>
+          <div class="pedal-row" id="pedal-row">
+            <button class="pedal-btn" id="pedal-brake" type="button"><span>Brake</span><span style="font-size:1.1cqh;opacity:0.75;">S</span></button>
+            <button class="pedal-btn" id="pedal-drift" type="button"><span>Drift</span><span style="font-size:1.1cqh;opacity:0.75;">Space</span></button>
+            <button class="pedal-btn gas" id="pedal-gas" type="button"><span>Gas</span><span style="font-size:1.1cqh;opacity:0.85;">W</span></button>
+          </div>
+          <button class="glass-pill context-cta primary" id="open-box-btn" type="button">
+            <span class="cta-dot"></span><span>Open Gift Box</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- EXPANDED FULL 3.00 KM WORLD ROUTE MAP -->
+      <div class="fullmap-overlay" id="fullmap-overlay" role="dialog" aria-label="Full 3km Route Map">
+        <div class="fullmap-card">
+          <canvas id="fullmap-canvas" width="600" height="540"></canvas>
+          <div class="fullmap-info">
+            <div>
+              <h2 class="main-head" id="map-modal-title">3.00 KM ROUTE MAP</h2>
+              <p class="sub-cursive" id="map-modal-sub">Every biome along your snow drive</p>
+            </div>
+            <div class="place-list" id="place-list"></div>
+            <div class="fullmap-btns">
+              <button class="glass-pill primary" id="close-map-btn" type="button">Continue &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACT 4: CELEBRATION -->
+      <section class="act-layer" id="act-celebration" aria-label="Happy New Year Celebration">
+        <div class="eyebrow-pill"><span class="eyebrow-dot"></span><span>Surprise Unlocked</span><span class="eyebrow-dot"></span></div>
+        <h2 class="main-head">
+          <span id="celeb-head" data-words="HAPPY NEW YEAR"></span>
+          <span class="gold-year" id="celeb-year" data-words="">
+            <span class="year-roller" aria-label="2026 scrolling to 2027">
+              <span class="digit-fixed">2</span>
+              <span class="digit-fixed">0</span>
+              <span class="digit-fixed">2</span>
+              <span class="digit-slot"><span class="digit-strip" id="year-strip"><span class="d-old">6</span><span class="d-new">7</span></span></span>
+            </span>
+          </span>
+        </h2>
+        <p class="sub-cursive" id="celeb-sub" data-words="For you, my best friend Annushree"></p>
+        <div class="celeb-actions">
+          <button class="glass-pill primary" id="to-rose-btn" type="button">Open Your Rose &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ACT 5: ROSE -->
+      <section class="act-layer" id="act-rose" aria-label="3D Rose Reveal">
+        <div class="rose-editorial">
+          <div class="eyebrow-pill"><span class="eyebrow-dot"></span><span>2026 • 2027</span><span class="eyebrow-dot"></span></div>
+          <h2 class="main-head"><span id="rose-head" data-words="A ROSE FOR|ANNUSHREE"></span></h2>
+          <p class="sub-cursive" id="rose-sub" data-words="Four years of pure friendship"></p>
+          <p class="rose-intro">There is a lifafa tucked inside this velvet rose — tap it whenever you are ready to read your New Year letter from Spidy.</p>
+          <button class="glass-pill primary" id="open-rose-btn" type="button" style="padding:1.4cqh 2.1cqw;font-size:1.9cqh;font-weight:700;">
+            <span class="cta-dot"></span><span>Click the rose to open lifafa</span>
+          </button>
+        </div>
+        <div class="rose-hint">Drag to admire • Click rose to open</div>
+      </section>
+
+      <!-- ACT 5B: LIFAFA -->
+      <section class="act-layer" id="act-lifafa" aria-label="Lifafa Envelope">
+        <div class="lifafa-header">
+          <h2 class="main-head" id="lifafa-head" data-words="A LIFAFA FOR YOU"></h2>
+          <p class="sub-cursive" id="lifafa-sub" data-words="Tap the wax seal to open your letter"></p>
+        </div>
+        <div class="envelope-arena">
+          <div class="envelope-wrap" id="envelope-wrap" role="button" tabindex="0" aria-label="Open lifafa for Annushree">
+            <div class="env-shadow"></div>
+            <div class="env-base">
+              <div class="env-letter-peek">
+                <div class="peek-kicker">Happy New Year 2027</div>
+                <div class="peek-title">Dear Annushree</div>
+                <div class="peek-lines"><span></span><span></span><span></span></div>
+              </div>
+              <div class="env-pocket"><div class="env-side-left"></div><div class="env-side-right"></div><div class="env-bottom"></div></div>
+              <div class="env-foil-border"></div>
+              <div class="env-stamp">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="#b81746" aria-hidden="true">
+                  <path d="M12 2c2 0 3.8 1.5 3.8 3.6 0 1.4-.6 2.5-1.3 3.2 1.8-.3 3.6.7 3.8 2.5.3 2.5-1.6 4.7-4.8 4.7H13v5.5a1 1 0 1 1-2 0V16h-.5c-3.2 0-5.1-2.2-4.8-4.7.2-1.8 2-2.8 3.8-2.5-.7-.7-1.3-1.8-1.3-3.2C8.2 3.5 10 2 12 2z"/>
+                </svg>
+                <span class="stamp-year">2027</span><span class="stamp-sub">Special</span>
+              </div>
+              <div class="env-address">
+                <span class="to-label">To My Best Friend</span>
+                <span class="to-name">Annushree</span>
+                <span class="from-line">with love &amp; prayers, from Spidy</span>
+              </div>
+              <div class="env-flap"><div class="env-flap-face"></div><div class="env-flap-back"></div></div>
+              <button class="wax-seal" id="wax-seal-btn" type="button" aria-label="Break wax seal">
+                <span class="wax-seal-monogram"><span>S</span><span class="wax-seal-heart">&#9829;</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="lifafa-btn-row">
+          <button class="glass-pill" id="back-to-rose-btn" type="button">&larr; Back to Rose</button>
+          <button class="glass-pill primary" id="open-envelope-btn" type="button">Open Letter</button>
+        </div>
+      </section>
+
+      <!-- ACT 6: LETTER -->
+      <section class="act-layer" id="act-letter" aria-label="Personal New Year Letter">
+        <div class="letter-stage-head">
+          <h2 class="main-head" id="letter-head" data-words="HAPPY NEW YEAR 2027"></h2>
+          <p class="sub-cursive" id="letter-sub" data-words="Forever grateful for four wonderful years"></p>
+        </div>
+        <div class="letter-glass-shell">
+          <article class="letter-paper">
+            <div class="letter-left">
+              <div class="crest-wrap">
+                <svg class="crest-rose-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                  <defs><radialGradient id="crg" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#ff8aa8"/><stop offset="52%" stop-color="#c21849"/><stop offset="100%" stop-color="#5e051e"/></radialGradient></defs>
+                  <path d="M40 48 C40 62 39 70 40 76" stroke="#2f6632" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M40 64 C30 60 23 56 18 59 C23 66 32 67 40 64Z" fill="#3b7a3d"/>
+                  <path d="M40 59 C50 55 57 52 62 56 C56 62 48 63 40 59Z" fill="#2f6632"/>
+                  <circle cx="40" cy="30" r="20" fill="url(#crg)"/>
+                  <path d="M26 24 C32 14 48 14 54 25 C50 38 30 39 26 24Z" fill="#9c0e35" opacity="0.65"/>
+                  <path d="M31 24 C35 17 46 18 48 26 C46 34 34 34 31 24Z" fill="#e03163" opacity="0.72"/>
+                  <path d="M35 25 C38 20 44 21 44 26 C42 30 37 30 35 25Z" fill="#ff9cb5" opacity="0.78"/>
+                  <circle cx="40" cy="25" r="2.2" fill="#f2d291"/>
+                </svg>
+                <div class="crest-badge">4 Years • 2022–2026</div>
+                <div class="crest-sub">Best Friends Forever</div>
+              </div>
+              <div class="shayari-stack">
+                <blockquote class="shayari-box">&ldquo;Chaar saalon ki yeh dosti kisi khwaab se kam nahi,<br />Muskaan teri rahe hamesha, aankhon mein koi gham nahi.&rdquo;</blockquote>
+                <blockquote class="shayari-box">&ldquo;Naya saal laaye teri zindagi mein khushiyon ki bahaar,<br />Har manzil mile tujhe, rahe sada hasti tu mere yaar.&rdquo;</blockquote>
+              </div>
+              <div class="spidy-heart-badge">
+                <span class="heart-middle-icon" aria-hidden="true">&#10084;</span>
+                <div class="spidy-quote">&ldquo;I am always in your heart, in the middle.&rdquo;</div>
+                <div class="spidy-tag">Always Your Spidy</div>
+              </div>
+            </div>
+            <div class="letter-right">
+              <div class="letter-greeting">Dear Annushree,</div>
+              <div class="letter-body">
+                <p>Tu sach mein meri <strong>bahut achhi female best friend</strong> rahi hai. Dekhte hi dekhte <strong>2026 bhi beet gaya</strong>, aur tu mere saath pure <strong>4 saal</strong> se hai — itna lamba saath, itni saari yaadein, aur har pal mein ek alag hi khushi.</p>
+                <p>Tu kabhi bhi mujhe hurt feel nahi karati, hamesha pyaar aur sukoon se samjhati hai… aur haan, tera wo <em class="highlight">pagli jaise muh fulana</em> aur mere saath itni saari <em class="highlight">masti karna</em> — sacchi bolu, <strong>hamara bond sabse best hai!</strong></p>
+                <p>Tu hamesha aise hi khulkar haste rehna! Dil se aasha karta hoon is naye saal <strong>2027</strong> mein tu bahut achha kare, bahut aage jaaye aur apne har ek sapne ko poora kare.</p>
+                <p>Bhagwan se yahi kamna karta hoon ki <strong>Shivam tujhe kabhi nahi chhode</strong>, tum dono ka relationship hamesha bahut achha aur khushiyon bhara chale, aur tu zindagi mein hamesha tarakki karti rahe!</p>
+              </div>
+              <div class="letter-signoff-row">
+                <div class="remember-note">Aur haan bhai — bhulna mat apne Spidy ko!</div>
+                <div class="signature-block"><div class="sig-pre">Happy New Year 2027,</div><div class="sig-name">&mdash; Spidy &#9829;</div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="letter-actions">
+          <button class="glass-pill" id="replay-rose-btn" type="button">&larr; Replay Rose</button>
+          <button class="glass-pill" id="celebrate-btn" type="button">Fireworks</button>
+          <button class="glass-pill primary" id="to-wishes-btn" type="button">Continue to Wishes &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ACT 7: WISHES -> BLACK FADE -> BYE -> SMILE -->
+      <section class="act-layer" id="act-outro" aria-label="Final Wishes">
+        <div class="wish-stage" id="wish-slot">
+          <h2 class="main-head" id="wish-head"></h2>
+          <p class="sub-cursive" id="wish-sub"></p>
+        </div>
+        <div class="bye-stage" id="bye-stage">
+          <div class="bye-word" id="bye-word">BYE</div>
+          <div class="bye-sub" id="bye-sub">always cheering for you, Annushree</div>
+          <svg class="smile-svg" viewBox="0 0 220 140" aria-label="Two dots and a smile">
+            <circle class="smile-dot" id="dot-l" cx="76" cy="48" r="10.5"></circle>
+            <circle class="smile-dot" id="dot-r" cx="144" cy="48" r="10.5"></circle>
+            <path class="smile-arc" id="smile-arc" d="M 60 88 Q 110 132 160 88"></path>
+          </svg>
+          <button class="glass-pill replay-ending-btn" id="replay-all-btn" type="button">Replay Journey</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./three_bundle.js"></script>
+  <script>window.LOTUS_CAR_URL = "./assets/car.glb";</script>
+  <script>window.BG_MUSIC_URL = "./assets/bg_music.mp3";</script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* =====================================================================
+         1. AUDIO: REAL YOUTUBE MUSIC (Sia - Snowman | Piano Cover, volume=0.22)
+         ===================================================================== */
+      const bgAudio = document.getElementById('bg-music');
+      if (window.BG_MUSIC_URL) bgAudio.src = window.BG_MUSIC_URL;
+      else if (window.BG_MUSIC_DATA) bgAudio.src = window.BG_MUSIC_DATA;
+      bgAudio.volume = 0.22;
+
+      class SoundEngine {
+        constructor() {
+          this.ctx=null; this.engMaster=null; this.v6Sub=null; this.v6Mid1=null; this.v6Mid2=null; this.scWhine=null;
+          this.v6Filter=null; this.skidGain=null; this.sfxGain=null;
+          this.enabled=true; this.musicStarted=false; this.lastGear=1;
+        }
+        ensure() {
+          if (this.enabled && !this.musicStarted && bgAudio.src) {
+            bgAudio.volume = 0.22;
+            bgAudio.play().then(() => { this.musicStarted = true; }).catch(() => {});
+          }
+          if (this.ctx) { if (this.ctx.state==='suspended') this.ctx.resume().catch(()=>{}); return true; }
+          const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+          try {
+            this.ctx = new AC();
+            this.sfxGain = this.ctx.createGain(); this.sfxGain.gain.value = this.enabled ? 0.36 : 0; this.sfxGain.connect(this.ctx.destination);
+
+            // Realistic Supercharged V6 Sports-Car Engine (Lotus Emira GT4 style, smooth & warm!)
+            this.engMaster = this.ctx.createGain(); this.engMaster.gain.value = 0;
+            this.v6Filter = this.ctx.createBiquadFilter();
+            this.v6Filter.type = 'lowpass'; this.v6Filter.frequency.value = 260; this.v6Filter.Q.value = 1.8;
+
+            this.v6Sub = this.ctx.createOscillator(); this.v6Sub.type = 'triangle'; this.v6Sub.frequency.value = 52;
+            this.v6Mid1 = this.ctx.createOscillator(); this.v6Mid1.type = 'sawtooth'; this.v6Mid1.frequency.value = 104;
+            this.v6Mid2 = this.ctx.createOscillator(); this.v6Mid2.type = 'sawtooth'; this.v6Mid2.frequency.value = 156;
+            const gSub=this.ctx.createGain(); gSub.gain.value=0.58;
+            const gM1=this.ctx.createGain(); gM1.gain.value=0.22;
+            const gM2=this.ctx.createGain(); gM2.gain.value=0.14;
+
+            this.scWhine = this.ctx.createOscillator(); this.scWhine.type = 'sine'; this.scWhine.frequency.value = 520;
+            const gSc = this.ctx.createGain(); gSc.gain.value = 0.045;
+
+            this.v6Sub.connect(gSub); gSub.connect(this.v6Filter);
+            this.v6Mid1.connect(gM1); gM1.connect(this.v6Filter);
+            this.v6Mid2.connect(gM2); gM2.connect(this.v6Filter);
+            this.scWhine.connect(gSc); gSc.connect(this.engMaster);
+            this.v6Filter.connect(this.engMaster);
+
+            // Filtered snow/tire drift skid noise
+            const nLen = this.ctx.sampleRate * 2;
+            const nBuf = this.ctx.createBuffer(1, nLen, this.ctx.sampleRate);
+            const nDat = nBuf.getChannelData(0);
+            for (let i=0;i<nLen;i++) nDat[i] = Math.random()*2 - 1;
+            const skidSrc = this.ctx.createBufferSource(); skidSrc.buffer = nBuf; skidSrc.loop = true;
+            const skidFilt = this.ctx.createBiquadFilter(); skidFilt.type = 'bandpass'; skidFilt.frequency.value = 1150; skidFilt.Q.value = 1.4;
+            this.skidGain = this.ctx.createGain(); this.skidGain.gain.value = 0;
+            skidSrc.connect(skidFilt); skidFilt.connect(this.skidGain); this.skidGain.connect(this.ctx.destination);
+            skidSrc.start();
+
+            this.engMaster.connect(this.ctx.destination);
+            this.v6Sub.start(); this.v6Mid1.start(); this.v6Mid2.start(); this.scWhine.start();
+            return true;
+          } catch(_) { return false; }
+        }
+        playShiftPop() {
+          if (!this.ctx || !this.enabled || this.ctx.state!=='running') return;
+          const t = this.ctx.currentTime;
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type='triangle'; o.frequency.setValueAtTime(145, t); o.frequency.exponentialRampToValueAtTime(52, t+0.09);
+          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.055, t+0.01); g.gain.exponentialRampToValueAtTime(0.001, t+0.11);
+          o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t+0.12);
+        }
+        updateEngine(active, speedAbs, throttleOn, slidingAmt) {
+          if (!this.ctx || !this.engMaster || this.ctx.state!=='running') return;
+          const t = this.ctx.currentTime;
+          if (active && this.enabled) {
+            const kmh = speedAbs * 3.6;
+            // 6-speed sports car gearbox ratios!
+            const gearThresholds = [0, 48, 92, 138, 186, 232, 320];
+            let gear = 1;
+            for (let g=1; g<=6; g++) { if (kmh >= gearThresholds[g-1]) gear = g; }
+            if (gear !== this.lastGear && kmh > 30) {
+              if (gear > this.lastGear && throttleOn) this.playShiftPop();
+              this.lastGear = gear;
+            }
+            const gLo = gearThresholds[gear-1], gHi = gearThresholds[gear];
+            const gearFrac = Math.max(0, Math.min(1, (kmh - gLo) / Math.max(20, gHi - gLo)));
+            const rpmNorm = gear === 1 ? Math.max(0.14, gearFrac) : (0.42 + gearFrac * 0.58);
+            const f0 = 44 + rpmNorm * 102; // Rich throaty V6 pitch (44Hz idle -> 146Hz redline!)
+
+            this.v6Sub.frequency.setTargetAtTime(f0, t, 0.045);
+            this.v6Mid1.frequency.setTargetAtTime(f0 * 2.0, t, 0.045);
+            this.v6Mid2.frequency.setTargetAtTime(f0 * 1.505, t, 0.045); // V6 fifth growl!
+            this.scWhine.frequency.setTargetAtTime(420 + rpmNorm * 1680, t, 0.06);
+            this.v6Filter.frequency.setTargetAtTime(220 + rpmNorm * (throttleOn ? 920 : 380), t, 0.06);
+
+            const targetGain = 0.028 + rpmNorm * (throttleOn ? 0.056 : 0.024);
+            this.engMaster.gain.setTargetAtTime(targetGain, t, 0.07);
+            this.skidGain.gain.setTargetAtTime(Math.min(0.065, slidingAmt * 0.065), t, 0.06);
+          } else {
+            this.engMaster.gain.setTargetAtTime(0, t, 0.14);
+            this.skidGain.gain.setTargetAtTime(0, t, 0.10);
+          }
+        }
+        chime(freq, dur=0.9, peak=0.13) {
+          if (!this.ensure()||!this.enabled||!this.ctx) return;
+          const t=this.ctx.currentTime, o=this.ctx.createOscillator(), g=this.ctx.createGain();
+          o.type='sine'; o.frequency.setValueAtTime(freq,t);
+          g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(peak,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+          o.connect(g); g.connect(this.sfxGain); o.start(t); o.stop(t+dur+0.05);
+        }
+        playWhoosh(dur=0.45, f0=220, f1=1400, peak=0.11) {
+          if (!this.ensure()||!this.enabled||!this.ctx) return;
+          const t=this.ctx.currentTime, len=Math.floor(this.ctx.sampleRate*dur);
+          const buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate), d=buf.getChannelData(0);
+          for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.sin((i/len)*Math.PI);
+          const src=this.ctx.createBufferSource(); src.buffer=buf;
+          const f=this.ctx.createBiquadFilter(); f.type='bandpass'; f.Q.value=2.0;
+          f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+          const g=this.ctx.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(peak,t+dur*0.45); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+          src.connect(f); f.connect(g); g.connect(this.sfxGain); src.start(t); src.stop(t+dur+0.04);
+        }
+        playSubDrop(peak=0.22) {
+          if (!this.ensure()||!this.enabled||!this.ctx) return;
+          const t=this.ctx.currentTime, o=this.ctx.createOscillator(), g=this.ctx.createGain();
+          o.type='sine'; o.frequency.setValueAtTime(118,t); o.frequency.exponentialRampToValueAtTime(38,t+0.52);
+          g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(peak,t+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+0.62);
+          o.connect(g); g.connect(this.sfxGain); o.start(t); o.stop(t+0.65);
+        }
+        playDoorExit() {
+          this.chime(210, 0.14, 0.12);
+          setTimeout(()=>this.chime(145, 0.18, 0.11), 130);
+          setTimeout(()=>this.playWhoosh(0.42, 180, 720, 0.09), 220);
+        }
+        playOdometerRoll() {
+          // Warm wooden ratchet ticks accelerating into the 2027 lock!
+          [0, 140, 260, 365, 455, 535, 610].forEach((ms, i) => {
+            setTimeout(() => this.chime(320 + i * 52, 0.08, 0.075), ms);
+          });
+          setTimeout(() => this.playWhoosh(0.55, 260, 1650, 0.11), 120);
+        }
+        playChampagnePop() {
+          this.playSubDrop(0.24);
+          this.chime(560, 0.09, 0.16);
+          setTimeout(() => this.playWhoosh(0.75, 1800, 4200, 0.08), 35);
+          [783.99, 1046.5, 1318.5].forEach((f,i)=>setTimeout(()=>this.chime(f, 0.9, 0.065), 80 + i*65));
+        }
+        playCelebrationFanfare() {
+          this.playSubDrop(0.22);
+          [261.63, 329.63, 392.00, 493.88, 587.33, 783.99, 1046.50].forEach((f, i) => {
+            setTimeout(() => this.chime(f, 1.9, 0.085), i * 80);
+          });
+        }
+        carChime(){ this.playWhoosh(0.32, 220, 920, 0.08); this.chime(392,0.5,0.12); setTimeout(()=>this.chime(523.25,0.75,0.13),90); }
+        giftOpen(){ this.playChampagnePop(); [392,523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>this.chime(f,1.4,0.11),i*65)); }
+        roseBloom(){ this.playWhoosh(0.55, 320, 1280, 0.07); [440,554.37,659.25,880].forEach((f,i)=>setTimeout(()=>this.chime(f,1.35,0.095),i*80)); }
+        waxOpen(){ this.playWhoosh(0.28, 420, 1480, 0.08); this.chime(220,0.14,0.18); setTimeout(()=>this.chime(659.25,0.95,0.11),110); }
+        fireworkPop(){ this.chime(88,0.32,0.15); setTimeout(()=>this.playWhoosh(0.36, 1200, 3200, 0.045), 60); }
+        finalSmileChord(){ [261.63,329.63,392,523.25,659.25].forEach((f,i)=>setTimeout(()=>this.chime(f,2.8,0.09),i*105)); }
+        toggle(){
+          this.enabled=!this.enabled;
+          if(this.enabled){ this.ensure(); bgAudio.volume=0.22; bgAudio.play().then(()=>{this.musicStarted=true;}).catch(()=>{}); }
+          else bgAudio.pause();
+          if(this.sfxGain&&this.ctx) this.sfxGain.gain.setTargetAtTime(this.enabled?0.36:0,this.ctx.currentTime,0.06);
+          if(!this.enabled&&this.engMaster&&this.ctx) this.engMaster.gain.setTargetAtTime(0,this.ctx.currentTime,0.06);
+          if(!this.enabled&&this.skidGain&&this.ctx) this.skidGain.gain.setTargetAtTime(0,this.ctx.currentTime,0.06);
+          return this.enabled;
+        }
+      }
+      const sound = new SoundEngine();
+      document.getElementById('sound-toggle').addEventListener('click', ()=>{
+        const on = sound.toggle();
+        document.getElementById('sound-label').textContent = on ? 'Music On' : 'Muted';
+        document.getElementById('icon-on').style.display = on ? 'block' : 'none';
+        document.getElementById('icon-off').style.display = on ? 'none' : 'block';
+      });
+      window.addEventListener('pointerdown', ()=>sound.ensure(), { once: true });
+      window.addEventListener('keydown', ()=>sound.ensure(), { once: true });
+
+      /* =====================================================================
+         2. WORD-BY-WORD SPRING TEXT
+         ===================================================================== */
+      function populateWords(el){ el.innerHTML=''; const spans=[]; (el.dataset.words||'').split('|').forEach((line,li)=>{ if(li>0) el.appendChild(document.createElement('br')); line.split(' ').forEach((w,wi)=>{ if(wi>0){const sp=document.createElement('span');sp.className='word-space';sp.textContent=' ';el.appendChild(sp);} const s=document.createElement('span');s.className='word-anim';s.textContent=w;el.appendChild(s);spans.push(s); }); }); return spans; }
+      const wordGroups = {
+        world:[...populateWords(document.getElementById('world-head')),...populateWords(document.getElementById('world-sub'))],
+        celebration:[...populateWords(document.getElementById('celeb-head')),...populateWords(document.getElementById('celeb-sub'))],
+        rose:[...populateWords(document.getElementById('rose-head')),...populateWords(document.getElementById('rose-sub'))],
+        lifafa:[...populateWords(document.getElementById('lifafa-head')),...populateWords(document.getElementById('lifafa-sub'))],
+        letter:[...populateWords(document.getElementById('letter-head')),...populateWords(document.getElementById('letter-sub'))]
+      };
+      function animateWords(key){ const list=wordGroups[key]||[]; list.forEach((s)=>s.classList.remove('in')); requestAnimationFrame(()=>list.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),80+i*90))); }
+
+      /* =====================================================================
+         3. 3.00 KM CONTINUOUS ROAD SPINE & 5 DISTINCT BIOMES!
+         ===================================================================== */
+      const SPAWN_Z = 24.0;
+      const CAR_SPAWN_Z = -22.0;
+      const END_Z = -3000.0;
+
+      function roadCenterX(z) {
+        if (z >= -34 || z <= -2966) return 0;
+        const u = (-z - 34) / (2966 - 34);
+        const env = Math.sin(u * Math.PI);
+        const s = -z - 34;
+        return env * (Math.sin(s * 0.0068) * 28 + Math.sin(s * 0.0168) * 16 + Math.cos(s * 0.031) * 7);
+      }
+      function roadSlopeDXDZ(z) {
+        const eps = 1.0;
+        return (roadCenterX(z - eps) - roadCenterX(z + eps)) / (2 * eps);
+      }
+
+      const LANDMARKS = [
+        { z: 12,    km: '0.00 km', name: 'Alpine Village & Snowmen', color: '#a8e6ff' },
+        { z: -22,   km: '0.03 km', name: 'Lotus GT4 Pickup',         color: '#ff6b90' },
+        { z: -600,  km: '0.60 km', name: 'Crystal Valley Arches',    color: '#9ee8ff' },
+        { z: -1200, km: '1.20 km', name: 'Deep Aurora Pine Forest',  color: '#7ef0c2' },
+        { z: -1850, km: '1.85 km', name: 'Frozen River & Hills',     color: '#5ecbff' },
+        { z: -2450, km: '2.45 km', name: 'Winter City Skyline',      color: '#f2d291' },
+        { z: -3000, km: '3.00 km', name: '2027 Gift Box Plaza',      color: '#ff527e' }
+      ];
+      let lastLandmarkIdx = 0;
+      const landmarkToastEl = document.getElementById('landmark-toast');
+      let toastTimeout = null;
+      function showLandmarkToast(text) {
+        landmarkToastEl.textContent = text;
+        landmarkToastEl.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => landmarkToastEl.classList.remove('show'), 2800);
+      }
+
+      /* =====================================================================
+         4. MINI-MAP & FULL 3.00 KM ROUTE MAP
+         ===================================================================== */
+      const mmCanvas = document.getElementById('minimap-canvas'), mmCtx = mmCanvas.getContext('2d');
+      const fmCanvas = document.getElementById('fullmap-canvas'), fmCtx = fmCanvas.getContext('2d');
+      const fullMapOverlay = document.getElementById('fullmap-overlay');
+      const placeListEl = document.getElementById('place-list');
+
+      function drawMiniMap(ax, az, aYaw) {
+        const w=mmCanvas.width, h=mmCanvas.height, cx=w/2, cy=h/2, R=w/2-4;
+        mmCtx.clearRect(0,0,w,h); mmCtx.save();
+        mmCtx.beginPath(); mmCtx.arc(cx,cy,R,0,Math.PI*2); mmCtx.clip();
+        mmCtx.fillStyle='#0c1328'; mmCtx.fillRect(0,0,w,h);
+        mmCtx.strokeStyle='rgba(255,255,255,0.06)'; mmCtx.lineWidth=1;
+        for(let i=-2;i<=2;i++){ mmCtx.beginPath();mmCtx.moveTo(cx+i*36,0);mmCtx.lineTo(cx+i*36,h);mmCtx.stroke();mmCtx.beginPath();mmCtx.moveTo(0,cy+i*36);mmCtx.lineTo(w,cy+i*36);mmCtx.stroke(); }
+        const scale = 0.92;
+        mmCtx.strokeStyle='rgba(200,218,248,0.42)'; mmCtx.lineWidth=7; mmCtx.lineCap='round'; mmCtx.beginPath();
+        let started=false;
+        for(let dz=80;dz>=-180;dz-=6){
+          const wz=Math.max(-3012,Math.min(34,az+dz)), wx=roadCenterX(wz);
+          const sx=cx+(wx-ax)*scale, sy=cy+(wz-az)*scale;
+          if(!started){mmCtx.moveTo(sx,sy);started=true;}else mmCtx.lineTo(sx,sy);
+        }
+        mmCtx.stroke();
+        if(Math.abs(az+1850)<220){
+          const ry=cy+(-1850-az)*scale;
+          mmCtx.fillStyle='rgba(78,192,255,0.42)'; mmCtx.fillRect(0,ry-14,w,28);
+        }
+        if(typeof carTrail!=='undefined' && carTrail.length>1){
+          mmCtx.strokeStyle='rgba(255,232,188,0.58)'; mmCtx.lineWidth=2.5; mmCtx.beginPath();
+          carTrail.forEach((pt,idx)=>{ const sx=cx+(pt.x-ax)*scale, sy=cy+(pt.z-az)*scale; if(idx===0)mmCtx.moveTo(sx,sy);else mmCtx.lineTo(sx,sy); });
+          mmCtx.stroke();
+        }
+        const dsx=cx+(0-ax)*scale, dsy=cy+(END_Z-az)*scale;
+        mmCtx.save(); mmCtx.setLineDash([5,5]); mmCtx.strokeStyle='rgba(255,94,132,0.82)'; mmCtx.lineWidth=2.2;
+        mmCtx.beginPath(); mmCtx.moveTo(cx,cy); mmCtx.lineTo(dsx,dsy); mmCtx.stroke(); mmCtx.restore();
+        LANDMARKS.forEach((lm)=>{
+          const sx=cx+(roadCenterX(lm.z)-ax)*scale, sy=cy+(lm.z-az)*scale;
+          if(Math.hypot(sx-cx,sy-cy)>R+6) return;
+          mmCtx.fillStyle=lm.color; mmCtx.beginPath(); mmCtx.arc(sx,sy,4.5,0,Math.PI*2); mmCtx.fill();
+        });
+        if(!arrivedAtMonument){
+          const dDist=Math.hypot(dsx-cx,dsy-cy), pulse=1+0.22*Math.sin(performance.now()*0.008);
+          let mx=dsx, my=dsy;
+          if(dDist>R-13){ const ang=Math.atan2(dsy-cy,dsx-cx); mx=cx+Math.cos(ang)*(R-13); my=cy+Math.sin(ang)*(R-13); }
+          mmCtx.strokeStyle='rgba(255,90,130,0.88)'; mmCtx.lineWidth=2;
+          mmCtx.beginPath(); mmCtx.arc(mx,my,8*pulse,0,Math.PI*2); mmCtx.stroke();
+          mmCtx.fillStyle='#ff295c'; mmCtx.beginPath(); mmCtx.arc(mx,my,5.5,0,Math.PI*2); mmCtx.fill();
+          mmCtx.fillStyle='#fff6e6'; mmCtx.beginPath(); mmCtx.arc(mx,my,2.1,0,Math.PI*2); mmCtx.fill();
+        }
+        if(!inCar&&!arrivedAtMonument){
+          const sx=cx+(carX-ax)*scale, sy=cy+(carZ-az)*scale;
+          if(Math.hypot(sx-cx,sy-cy)<R-2){
+            mmCtx.strokeStyle='rgba(242,210,145,0.85)'; mmCtx.lineWidth=2;
+            mmCtx.beginPath(); mmCtx.arc(sx,sy,10+Math.sin(performance.now()*0.006)*2,0,Math.PI*2); mmCtx.stroke();
+            mmCtx.fillStyle='#ff295c'; mmCtx.fillRect(sx-5,sy-7,10,14);
+          } else {
+            const ang=Math.atan2(sy-cy,sx-cx);
+            mmCtx.fillStyle='#f2d291'; mmCtx.beginPath(); mmCtx.arc(cx+Math.cos(ang)*(R-10),cy+Math.sin(ang)*(R-10),6,0,Math.PI*2); mmCtx.fill();
+          }
+        }
+        mmCtx.save(); mmCtx.translate(cx,cy); mmCtx.rotate(-aYaw);
+        mmCtx.fillStyle='#f2d291'; mmCtx.beginPath(); mmCtx.moveTo(0,-10); mmCtx.lineTo(7,8); mmCtx.lineTo(0,4); mmCtx.lineTo(-7,8); mmCtx.closePath(); mmCtx.fill();
+        mmCtx.restore(); mmCtx.restore();
+      }
+
+      function renderFullMapModal(currentZ, title, subtitle) {
+        if(title) document.getElementById('map-modal-title').textContent=title;
+        if(subtitle) document.getElementById('map-modal-sub').textContent=subtitle;
+        const w=fmCanvas.width, h=fmCanvas.height; fmCtx.clearRect(0,0,w,h);
+        fmCtx.strokeStyle='rgba(255,255,255,0.06)'; fmCtx.lineWidth=1;
+        for(let x=40;x<w;x+=50){fmCtx.beginPath();fmCtx.moveTo(x,0);fmCtx.lineTo(x,h);fmCtx.stroke();}
+        for(let y=40;y<h;y+=50){fmCtx.beginPath();fmCtx.moveTo(0,y);fmCtx.lineTo(w,y);fmCtx.stroke();}
+
+        const toXY=(wx,wz)=>({ x: Math.max(18,Math.min(w-18,w*0.5+wx*1.25)), y: h-46-((30-wz)/3050)*(h-92) });
+        const ry = toXY(0,-1850).y;
+        fmCtx.fillStyle='rgba(72,188,255,0.28)'; fmCtx.fillRect(0, ry-10, w, 20);
+        fmCtx.fillStyle='rgba(218,232,255,0.04)'; fmCtx.fillRect(24, 24, w-48, h-48);
+
+        fmCtx.strokeStyle='rgba(184,210,255,0.28)'; fmCtx.lineWidth=12; fmCtx.lineCap='round'; fmCtx.beginPath();
+        for(let wz=24;wz>=-3000;wz-=18){const p=toXY(roadCenterX(wz),wz); if(wz===24)fmCtx.moveTo(p.x,p.y);else fmCtx.lineTo(p.x,p.y);} fmCtx.stroke();
+
+        if(typeof carTrail!=='undefined' && carTrail.length>1){
+          fmCtx.strokeStyle='#f2d291'; fmCtx.lineWidth=3.5; fmCtx.beginPath();
+          carTrail.forEach((pt,idx)=>{ const p=toXY(pt.x,pt.z); if(idx===0)fmCtx.moveTo(p.x,p.y);else fmCtx.lineTo(p.x,p.y); });
+          fmCtx.stroke();
+        }
+        const liveX = inCar ? carX : eyeX, liveZ = inCar ? carZ : eyeZ;
+        const cp = toXY(liveX, Math.max(-3000, Math.min(24, liveZ)));
+        const dp = toXY(0, END_Z);
+        fmCtx.save(); fmCtx.setLineDash([7,6]); fmCtx.strokeStyle='rgba(255,82,126,0.92)'; fmCtx.lineWidth=2.6;
+        fmCtx.beginPath(); fmCtx.moveTo(cp.x,cp.y); fmCtx.lineTo(dp.x,dp.y); fmCtx.stroke(); fmCtx.restore();
+
+        fmCtx.font='600 12px "Plus Jakarta Sans", sans-serif';
+        LANDMARKS.forEach((lm,idx)=>{
+          const p=toXY(roadCenterX(lm.z),lm.z);
+          const isDest = idx===LANDMARKS.length-1;
+          if(isDest){
+            fmCtx.strokeStyle='rgba(255,82,126,0.85)'; fmCtx.lineWidth=3;
+            fmCtx.beginPath(); fmCtx.arc(p.x,p.y,15,0,Math.PI*2); fmCtx.stroke();
+          }
+          fmCtx.fillStyle=lm.color; fmCtx.beginPath(); fmCtx.arc(p.x,p.y,isDest?9.5:5.5,0,Math.PI*2); fmCtx.fill();
+          fmCtx.strokeStyle='#0c1328'; fmCtx.lineWidth=2; fmCtx.stroke();
+          const label = isDest ? 'GO HERE • 2027 GIFT' : `${lm.km} • ${lm.name}`, tw=fmCtx.measureText(label).width;
+          const putRight = idx===1 ? false : (idx===0 ? true : (roadCenterX(lm.z)>=0));
+          let lx=putRight?p.x+16:p.x-16-tw; lx=Math.max(14,Math.min(w-tw-14,lx));
+          fmCtx.fillStyle=isDest?'rgba(156,18,58,0.94)':'rgba(10,14,30,0.88)'; fmCtx.beginPath(); fmCtx.roundRect(lx-7,p.y-10,tw+14,20,6); fmCtx.fill();
+          fmCtx.strokeStyle=isDest?'rgba(255,214,158,0.85)':'rgba(242,210,145,0.36)'; fmCtx.lineWidth=1; fmCtx.stroke();
+          fmCtx.fillStyle='#fff6e8'; fmCtx.textAlign='left'; fmCtx.textBaseline='middle'; fmCtx.fillText(label,lx,p.y+0.5);
+        });
+        fmCtx.fillStyle='#38d6ff'; fmCtx.beginPath(); fmCtx.arc(cp.x,cp.y,9,0,Math.PI*2); fmCtx.fill();
+        fmCtx.strokeStyle='#ffffff'; fmCtx.lineWidth=2.5; fmCtx.stroke();
+
+        placeListEl.innerHTML='';
+        LANDMARKS.forEach((lm)=>{
+          const visited=currentZ<=lm.z+18, row=document.createElement('div');
+          row.className='place-row'+(visited?' visited':'');
+          row.innerHTML=`<span class="place-dot" style="background:${lm.color}"></span><span>${lm.name}</span><span class="place-km">${lm.km}</span>`;
+          placeListEl.appendChild(row);
+        });
+      }
+
+      document.getElementById('minimap-wrap').addEventListener('click', ()=>{
+        sound.ensure(); renderFullMapModal(inCar?carZ:eyeZ, '3.00 KM ROUTE MAP', 'Buildings • Crystals • Forest • River • Hills'); fullMapOverlay.classList.add('open');
+      });
+      document.getElementById('close-map-btn').addEventListener('click', ()=>{
+        fullMapOverlay.classList.remove('open');
+        clearTimeout(autoMapCloseTimer);
+        if(arrivedAtMonument&&currentAct==='world'&&!boxOpened) startAutoExitSequence();
+      });
+
+      /* =====================================================================
+         5. FX CANVAS: FIREWORKS + CONFETTI + HIGH-SPEED MOTION BLUR STREAKS!
+         ===================================================================== */
+      const stageEl = document.getElementById('stage');
+      const fxCanvas = document.getElementById('fx-canvas'), fxCtx = fxCanvas.getContext('2d');
+      const speedBlurEl = document.getElementById('speed-blur-overlay');
+      let fxW=1280, fxH=720;
+      const bursts=[], confetti=[], speedLines=[];
+      for(let i=0;i<68;i++) speedLines.push({ ang:Math.random()*Math.PI*2, r:0.22+Math.random()*0.65, len:0.08+Math.random()*0.18, spd:1.4+Math.random()*2.2, alpha:0.18+Math.random()*0.38 });
+      const burstCols=[[255,224,152],[255,166,188],[255,245,224],[190,224,255]];
+
+      function resizeFx(){ const r=stageEl.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,1.25); fxW=Math.max(1,Math.round(r.width)); fxH=Math.max(1,Math.round(r.height)); fxCanvas.width=Math.round(fxW*dpr); fxCanvas.height=Math.round(fxH*dpr); fxCtx.setTransform(dpr,0,0,dpr,0,0); }
+      function spawnFirework(nx,ny,count=48,playSfx=false){ const cx=nx*fxW,cy=ny*fxH,c1=burstCols[Math.floor(Math.random()*burstCols.length)],c2=burstCols[Math.floor(Math.random()*burstCols.length)]; for(let i=0;i<count;i++){const a=(Math.PI*2*i)/count+(Math.random()-0.5)*0.14,sp=(1.6+Math.random()*3.8)*(fxW/1280);bursts.push({x:cx,y:cy,px:cx,py:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.0085+Math.random()*0.007,size:1.7+Math.random()*2.2,c:i%3===0?c2:c1});} if(playSfx) sound.fireworkPop(); }
+      function spawnConfettiBurst(nx,ny,count=76){ const cx=nx*fxW,cy=ny*fxH,pal=['#f2d291','#ff7a99','#fff4e0','#b8e0ff','#e02f64']; for(let i=0;i<count;i++){const a=-Math.PI*0.5+(Math.random()-0.5)*1.45,sp=(3.4+Math.random()*6.5)*(fxH/720);confetti.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,rot:Math.random()*6.28,vr:(Math.random()-0.5)*0.25,w:6+Math.random()*6,h:4+Math.random()*4,col:pal[i%pal.length],life:1});} }
+
+      let fwTimer=2.0, fxDirty=false;
+      function updateFx(dt, speedIntensity){
+        const hasFx = speedIntensity > 0.04 || bursts.length > 0 || confetti.length > 0;
+        if (!hasFx) {
+          if (fxDirty) { fxCtx.clearRect(0,0,fxW,fxH); fxDirty = false; speedBlurEl.style.opacity = '0'; }
+        } else {
+          fxCtx.clearRect(0,0,fxW,fxH); fxDirty = true;
+        }
+
+        if(speedIntensity > 0.04){
+          const cx=fxW*0.5, cy=fxH*0.54, maxR=Math.hypot(fxW,fxH)*0.58;
+          fxCtx.lineCap='round';
+          for(let i=0;i<36;i++){
+            const sl=speedLines[i];
+            sl.r += sl.spd * (0.45 + speedIntensity * 1.65) * dt;
+            if(sl.r > 1.15){ sl.r = 0.24 + Math.random()*0.18; sl.ang = Math.random()*Math.PI*2; }
+            const r0 = sl.r * maxR, r1 = (sl.r + sl.len * (0.4 + speedIntensity * 1.4)) * maxR;
+            const a = sl.alpha * speedIntensity * Math.min(1, (sl.r - 0.22)*3.5);
+            if(a <= 0.02) continue;
+            fxCtx.strokeStyle = `rgba(220,236,255,${a.toFixed(2)})`;
+            fxCtx.lineWidth = 1.5 + speedIntensity * 1.8;
+            fxCtx.beginPath();
+            fxCtx.moveTo(cx+Math.cos(sl.ang)*r0, cy+Math.sin(sl.ang)*r0);
+            fxCtx.lineTo(cx+Math.cos(sl.ang)*r1, cy+Math.sin(sl.ang)*r1);
+            fxCtx.stroke();
+          }
+          speedBlurEl.style.opacity = Math.min(0.85, speedIntensity * 0.85).toFixed(2);
+        } else if (fxDirty) {
+          speedBlurEl.style.opacity = '0';
+        }
+
+        if(currentAct==='celebration'||currentAct==='rose'||currentAct==='letter'){
+          fwTimer-=dt;
+          if(fwTimer<=0){ fwTimer=currentAct==='celebration'?0.9:3.0; spawnFirework(Math.random()<0.5?0.14+Math.random()*0.24:0.64+Math.random()*0.24,0.14+Math.random()*0.25,currentAct==='celebration'?48:30,false); }
+        }
+        for(let i=bursts.length-1;i>=0;i--){const p=bursts[i];p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vx*=0.978;p.vy=p.vy*0.978+0.032;p.life-=p.decay;if(p.life<=0){bursts.splice(i,1);continue;}fxCtx.strokeStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${p.life*0.6})`;fxCtx.lineWidth=Math.max(0.6,p.size*p.life*0.85);fxCtx.beginPath();fxCtx.moveTo(p.px,p.py);fxCtx.lineTo(p.x,p.y);fxCtx.stroke();fxCtx.fillStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${p.life*0.95})`;fxCtx.beginPath();fxCtx.arc(p.x,p.y,p.size*p.life*0.85,0,Math.PI*2);fxCtx.fill();}
+        for(let i=confetti.length-1;i>=0;i--){const c=confetti[i];c.x+=c.vx;c.y+=c.vy;c.vx*=0.985;c.vy+=0.11;c.rot+=c.vr;c.life-=0.0045;if(c.life<=0||c.y>fxH+24){confetti.splice(i,1);continue;}fxCtx.save();fxCtx.translate(c.x,c.y);fxCtx.rotate(c.rot);fxCtx.globalAlpha=Math.min(1,c.life*1.4);fxCtx.fillStyle=c.col;fxCtx.fillRect(-c.w*0.5,-c.h*0.5,c.w,c.h);fxCtx.restore();}
+      }
+
+      /* =====================================================================
+         6. THREE.JS RENDERER + CONTINUOUS SEAMLESS 3.00 KM ROAD + 5 BIOMES!
+         ===================================================================== */
+      const canvas = document.getElementById('main-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.shadowMap.enabled = false;
+      const raycaster = new THREE.Raycaster();
+
+      function makeGlowSprite(inner,mid,outer){ const s=64,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d'),g=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);g.addColorStop(0,inner);g.addColorStop(0.32,mid);g.addColorStop(1,outer);x.fillStyle=g;x.fillRect(0,0,s,s);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t; }
+      function buildAutomotiveWinterEnv(ren){
+        const pmrem=new THREE.PMREMGenerator(ren),envSc=new THREE.Scene();envSc.background=new THREE.Color(0x160e24);
+        [{p:[0,9.5,0],s:[2.6,28,1],rx:Math.PI/2,ry:0,c:0xfff6e8},{p:[8.5,4.2,0],s:[1.8,22,1],rx:0,ry:-Math.PI/2,c:0xffe4cf},{p:[-8.5,4.2,0],s:[1.8,22,1],rx:0,ry:Math.PI/2,c:0xffb2c8},{p:[0,5.5,-14],s:[18,3.4,1],rx:0,ry:0,c:0xffe8da},{p:[0,4.0,14],s:[14,3.0,1],rx:0,ry:Math.PI,c:0xffd2ab}].forEach((st)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(st.s[0],st.s[1]),new THREE.MeshBasicMaterial({color:st.c,side:THREE.DoubleSide}));m.position.set(...st.p);m.rotation.set(st.rx,st.ry,0);envSc.add(m);});
+        const t=pmrem.fromScene(envSc,0.032).texture; pmrem.dispose(); return t;
+      }
+
+      const worldScene = new THREE.Scene();
+      worldScene.background = new THREE.Color(0x0a0f24);
+      worldScene.fog = new THREE.FogExp2(0x121936, 0.0088);
+      worldScene.environment = buildAutomotiveWinterEnv(renderer); worldScene.environmentIntensity = 1.0;
+
+      const worldCam = new THREE.PerspectiveCamera(56, 16/9, 0.1, 185);
+      worldScene.add(new THREE.HemisphereLight(0xc2daff, 0x2b3054, 1.18));
+      const moonDir = new THREE.DirectionalLight(0xe4eeff, 1.75); moonDir.position.set(-14, 28, 16); worldScene.add(moonDir);
+
+      // Aurora Starlit Sky Dome
+      const skyMat = new THREE.ShaderMaterial({
+        side:THREE.BackSide, depthWrite:false, uniforms:{ uTime:{value:0} },
+        vertexShader:`varying vec3 vPos; void main(){ vPos=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+        fragmentShader:`uniform float uTime; varying vec3 vPos; void main(){ vec3 np=normalize(vPos); float h=clamp(np.y,-0.15,1.0); vec3 col=mix(vec3(0.16,0.14,0.30),vec3(0.05,0.08,0.22),smoothstep(0.0,0.34,h)); col=mix(col,vec3(0.02,0.03,0.10),smoothstep(0.32,0.90,h)); float w1=sin(np.x*5.0+uTime*0.22+sin(np.z*3.1)*1.4); float w2=cos(np.x*3.6-uTime*0.15+np.z*4.2); float band=smoothstep(0.07,0.42,h)*(1.0-smoothstep(0.45,0.86,h)); float curt=smoothstep(0.18,0.92,0.5+0.5*w1)*smoothstep(0.10,0.90,0.5+0.5*w2); col+=mix(vec3(0.24,0.84,0.74),vec3(0.95,0.50,0.72),0.5+0.5*sin(np.x*2.4-uTime*0.12))*band*curt*0.36; col+=vec3(0.48,0.24,0.30)*smoothstep(0.2,1.0,-np.z)*(1.0-smoothstep(0.0,0.38,abs(h)))*0.42; gl_FragColor=vec4(col,1.0); }`
+      });
+      const skyGroup = new THREE.Group();
+      skyGroup.add(new THREE.Mesh(new THREE.SphereGeometry(180,28,18), skyMat));
+      const wRng = mulberry32(20271231);
+      const sPos = new Float32Array(420*3);
+      for(let i=0;i<420;i++){ const th=wRng()*6.283, ph=Math.acos(0.12+wRng()*0.88), r=160+wRng()*8; sPos[i*3]=r*Math.sin(ph)*Math.cos(th); sPos[i*3+1]=r*Math.cos(ph); sPos[i*3+2]=r*Math.sin(ph)*Math.sin(th); }
+      const starGeo = new THREE.BufferGeometry(); starGeo.setAttribute('position', new THREE.Float32BufferAttribute(sPos,3));
+      skyGroup.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color:0xfff6e8, map:makeGlowSprite('rgba(255,255,255,1)','rgba(255,245,224,0.6)','rgba(255,245,224,0)'), size:1.8, transparent:true, opacity:0.9, depthWrite:false, blending:THREE.AdditiveBlending })));
+      const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(6.2,24,24), new THREE.MeshBasicMaterial({ color:0xfff6e2 })); moonMesh.position.set(-42,46,-120); skyGroup.add(moonMesh);
+      const moonHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map:makeGlowSprite('rgba(255,248,224,0.85)','rgba(218,228,255,0.28)','rgba(180,205,255,0)'), transparent:true, blending:THREE.AdditiveBlending, depthWrite:false })); moonHalo.scale.set(44,44,1); moonHalo.position.copy(moonMesh.position); skyGroup.add(moonHalo);
+      worldScene.add(skyGroup);
+
+      // Rich winter road & snow textures
+      function createSnowTex(){ const s=256,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.fillStyle='#e2ebf9';x.fillRect(0,0,s,s);for(let i=0;i<3600;i++){x.fillStyle=Math.random()>0.22?'rgba(255,255,255,0.52)':'rgba(164,190,228,0.32)';x.fillRect(Math.random()*s,Math.random()*s,2,2);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t; }
+      function createRoadTex(){
+        const w=512, h=512, c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
+        x.fillStyle='#2a303e'; x.fillRect(0,0,w,h); // Rich wet dark winter asphalt!
+        // Subtle glossy tire tracks
+        x.fillStyle='rgba(14,18,28,0.42)'; x.fillRect(108,0,66,h); x.fillRect(338,0,66,h);
+        // Fine asphalt grain
+        for(let i=0;i<5000;i++){ x.fillStyle=Math.random()>0.5?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.16)'; x.fillRect(Math.random()*w,Math.random()*h,2,2); }
+        // Crisp outer snow shoulders & white lane edge lines
+        const lS=x.createLinearGradient(0,0,44,0); lS.addColorStop(0,'#e8f1ff'); lS.addColorStop(1,'rgba(232,241,255,0)'); x.fillStyle=lS; x.fillRect(0,0,44,h);
+        const rS=x.createLinearGradient(w,0,w-44,0); rS.addColorStop(0,'#e8f1ff'); rS.addColorStop(1,'rgba(232,241,255,0)'); x.fillStyle=rS; x.fillRect(w-44,0,44,h);
+        x.fillStyle='rgba(255,255,255,0.78)'; x.fillRect(54,0,8,h); x.fillRect(w-62,0,8,h);
+        // Crisp dashed warm golden centerline
+        x.fillStyle='#f2d291'; for(let y=22;y<h;y+=96) x.fillRect(250,y,12,54);
+        const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; return t;
+      }
+      function createBuildingTex(hue){
+        const c=document.createElement('canvas'); c.width=128; c.height=256; const x=c.getContext('2d');
+        x.fillStyle = hue===0 ? '#2b3248' : hue===1 ? '#3b2434' : '#242e3d'; x.fillRect(0,0,128,256);
+        for(let row=0;row<10;row++){
+          for(let col=0;col<4;col++){
+            const lit = ((row*7 + col*13 + hue*5) % 5) !== 0;
+            x.fillStyle = lit ? (hue===1 ? '#ffd0a1' : '#ffe4a8') : '#151a28';
+            x.fillRect(14 + col*26, 16 + row*22, 16, 12);
+          }
+        }
+        const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+      }
+      function createRiverTex(){
+        const c=document.createElement('canvas'); c.width=256; c.height=256; const x=c.getContext('2d');
+        const g=x.createLinearGradient(0,0,256,0); g.addColorStop(0,'#7ed6ff'); g.addColorStop(0.5,'#2e8bc0'); g.addColorStop(1,'#8fe0ff');
+        x.fillStyle=g; x.fillRect(0,0,256,256);
+        for(let i=0;i<80;i++){ x.strokeStyle='rgba(255,255,255,0.32)'; x.lineWidth=1+Math.random()*2; x.beginPath(); const y=Math.random()*256; x.moveTo(0,y); x.quadraticCurveTo(128,y+(Math.random()-0.5)*16,256,y); x.stroke(); }
+        const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(8,1); return t;
+      }
+
+      const snowMat = new THREE.MeshLambertMaterial({ color:0xeef4ff, map:createSnowTex(), side:THREE.DoubleSide });
+      const roadTex = createRoadTex();
+      const roadMat = new THREE.MeshLambertMaterial({ map:roadTex, side:THREE.DoubleSide });
+      const curbMat = new THREE.MeshLambertMaterial({ color:0xd8e6ff });
+      const postMat = new THREE.MeshLambertMaterial({ color:0x222634 });
+      const lanternMat = new THREE.MeshBasicMaterial({ color:0xffe4a8 });
+      const trunkMat = new THREE.MeshLambertMaterial({ color:0x3b261c });
+      const pineMat = new THREE.MeshLambertMaterial({ color:0x1b4632 });
+      const pineSnowMat = new THREE.MeshLambertMaterial({ color:0xedf3ff });
+      const roofMat = new THREE.MeshLambertMaterial({ color:0xf2f6ff });
+      const chaletWallMat = new THREE.MeshLambertMaterial({ color:0x5c3629 });
+      const winGlowMat = new THREE.MeshBasicMaterial({ color:0xffde9c });
+      const bldgMats = [0,1,2].map((h)=>new THREE.MeshLambertMaterial({ map:createBuildingTex(h) }));
+      const crystalMats = [
+        new THREE.MeshLambertMaterial({ color:0xaee9ff, emissive:0x227298, emissiveIntensity:0.55, transparent:true, opacity:0.90 }),
+        new THREE.MeshLambertMaterial({ color:0xffb5d8, emissive:0x82204d, emissiveIntensity:0.48, transparent:true, opacity:0.88 }),
+        new THREE.MeshLambertMaterial({ color:0xc6d8ff, emissive:0x3c4aa6, emissiveIntensity:0.50, transparent:true, opacity:0.90 })
+      ];
+      const lampSpriteMat = new THREE.SpriteMaterial({ map:makeGlowSprite('rgba(255,232,175,0.92)','rgba(255,198,118,0.28)','rgba(255,190,100,0)'), transparent:true, blending:THREE.AdditiveBlending, depthWrite:false });
+
+      // ===== ONE SINGLE 100% CONTINUOUS SEAMLESS 3.00 KM ROAD + SNOW TERRAIN RIBBON! =====
+      // Zero cracks, zero seams, zero broken rotated chunks anywhere!
+      function buildContinuousRibbon(zStart, zEnd, step, halfW, yVal, uvScaleZ, sideBankH) {
+        const pos=[], uvs=[], idx=[];
+        const count = Math.ceil(Math.abs(zEnd - zStart) / step);
+        for (let i = 0; i <= count; i++) {
+          const z = zStart - i * step;
+          const cx = roadCenterX(z);
+          const s = roadSlopeDXDZ(z);
+          const len = Math.hypot(s, 1);
+          const nx = 1 / len, nz = s / len; // perpendicular right vector!
+          if (sideBankH > 0) {
+            const offsets = [-210, -120, -52, -16, -6.2, 6.2, 16, 52, 120, 210];
+            const heights = [0.6, 0.0, 0.0, 0.0, -0.04, -0.04, 0.0, 0.0, 0.0, 0.6];
+            for (let j = 0; j < offsets.length; j++) {
+              pos.push(cx + nx*offsets[j], heights[j], z + nz*offsets[j]);
+              uvs.push((offsets[j]+210)/26, (zStart - z)/28);
+            }
+          } else {
+            pos.push(cx - nx*halfW, yVal, z - nz*halfW); uvs.push(0, (zStart - z)/uvScaleZ);
+            pos.push(cx + nx*halfW, yVal, z + nz*halfW); uvs.push(1, (zStart - z)/uvScaleZ);
+          }
+        }
+        const cols = sideBankH > 0 ? 10 : 2;
+        for (let i = 0; i < count; i++) {
+          for (let j = 0; j < cols - 1; j++) {
+            const a = i*cols+j, b = a+1, c = a+cols, d = c+1;
+            idx.push(a, b, c, b, d, c);
+          }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        g.setIndex(idx); g.computeVertexNormals();
+        return g;
+      }
+
+      // Build seamless continuous road (3,060m!) + seamless valley terrain!
+      const continuousRoad = new THREE.Mesh(buildContinuousRibbon(36, END_Z - 26, 5.5, 4.35, 0.04, 14.0, 0), roadMat);
+      worldScene.add(continuousRoad);
+      const continuousSnow = new THREE.Mesh(buildContinuousRibbon(60, END_Z - 60, 12.0, 210, -0.02, 28, 1.0), snowMat);
+      worldScene.add(continuousSnow);
+
+      // Persistent Twin Tire Tracks in Snow (2,200 instanced recessed ruts!)
+      const MAX_TRACKS = 2200;
+      const trackGeo = new THREE.PlaneGeometry(0.40, 1.05);
+      trackGeo.rotateX(-Math.PI / 2);
+      const trackMat = new THREE.MeshBasicMaterial({ color:0x4c6890, transparent:true, opacity:0.74, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2, side:THREE.DoubleSide });
+      const trackMesh = new THREE.InstancedMesh(trackGeo, trackMat, MAX_TRACKS);
+      trackMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      trackMesh.count = 0; trackMesh.frustumCulled = false;
+      worldScene.add(trackMesh);
+      const trackDummy = new THREE.Object3D();
+      const trackColor = new THREE.Color();
+      let trackIdx = 0, lastTrackX = 0, lastTrackZ = CAR_SPAWN_Z;
+      const carTrail = []; let lastTrailDist = 0;
+      function stampTireTracks(x, z, yaw, moveYaw, onSnow, drifting) {
+        const rearZ = z + Math.cos(yaw) * 1.28;
+        const rearX = x + Math.sin(yaw) * 1.28;
+        const rightX = Math.cos(yaw), rightZ = -Math.sin(yaw);
+        const widths = onSnow ? [-0.82, 0.82] : [-0.80, 0.80];
+        widths.forEach((off) => {
+          const idx = trackIdx % MAX_TRACKS;
+          trackDummy.position.set(rearX + rightX * off, onSnow ? 0.042 : 0.052, rearZ + rightZ * off);
+          trackDummy.rotation.set(0, moveYaw, 0);
+          trackDummy.scale.set(onSnow ? (drifting ? 1.45 : 1.15) : (drifting ? 1.12 : 0.82), 1, onSnow ? 1.18 : 0.95);
+          trackDummy.updateMatrix();
+          trackMesh.setMatrixAt(idx, trackDummy.matrix);
+          if (onSnow) trackColor.setHex(drifting ? 0x566f94 : 0x809abf);
+          else trackColor.setHex(drifting ? 0x0b0e16 : 0x161c2a);
+          trackMesh.setColorAt(idx, trackColor);
+          trackIdx++;
+        });
+        trackMesh.count = Math.min(MAX_TRACKS, trackIdx);
+        trackMesh.instanceMatrix.needsUpdate = true;
+        if (trackMesh.instanceColor) trackMesh.instanceColor.needsUpdate = true;
+      }
+
+      // Continuous glowing golden border strips on both road curbs (ultra-clean night visibility!)
+      function buildCurbLine(sideSign) {
+        const pts = [];
+        for (let z = 34; z >= END_Z - 20; z -= 8) {
+          const s = roadSlopeDXDZ(z), len = Math.hypot(s,1), nx = 1/len, nz = s/len;
+          pts.push(new THREE.Vector3(roadCenterX(z) + sideSign*nx*4.6, 0.16, z + sideSign*nz*4.6));
+        }
+        const curve = new THREE.CatmullRomCurve3(pts);
+        return new THREE.Mesh(new THREE.TubeGeometry(curve, 380, 0.10, 6, false), curbMat);
+      }
+      worldScene.add(buildCurbLine(-1));
+      worldScene.add(buildCurbLine(1));
+
+      // ===== 5 RICH DISTINCT SCENIC BIOMES ALONG THE 3.00 KM ROUTE! =====
+      function addSnowman(x, z, scale, rotY) {
+        const sm=new THREE.Group(); sm.position.set(x,0,z); sm.rotation.y=rotY; sm.scale.setScalar(scale);
+        const sM=new THREE.MeshStandardMaterial({color:0xf6f9ff,roughness:0.56}), cM=new THREE.MeshStandardMaterial({color:0x16161c,roughness:0.38}), scM=new THREE.MeshStandardMaterial({color:0xc21849,roughness:0.65}), gM=new THREE.MeshStandardMaterial({color:0xf2d291,roughness:0.28,metalness:0.68}), tM=new THREE.MeshStandardMaterial({color:0x4b2f20,roughness:0.88});
+        const b1=new THREE.Mesh(new THREE.SphereGeometry(0.95,18,18),sM); b1.position.y=0.86; sm.add(b1);
+        const b2=new THREE.Mesh(new THREE.SphereGeometry(0.68,18,18),sM); b2.position.y=2.08; sm.add(b2);
+        const b3=new THREE.Mesh(new THREE.SphereGeometry(0.47,18,18),sM); b3.position.y=2.98; sm.add(b3);
+        [-0.16,0.16].forEach((ex)=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.055,8,8),cM);e.position.set(ex,3.08,0.42);sm.add(e);});
+        [2.26,1.98,1.72].forEach((by)=>{const bt=new THREE.Mesh(new THREE.SphereGeometry(0.06,8,8),cM);bt.position.set(0,by,0.65);sm.add(bt);});
+        const nose=new THREE.Mesh(new THREE.ConeGeometry(0.068,0.42,8),new THREE.MeshStandardMaterial({color:0xf07a24}));nose.rotation.x=Math.PI/2;nose.position.set(0,2.97,0.62);sm.add(nose);
+        const sc=new THREE.Mesh(new THREE.TorusGeometry(0.46,0.11,8,20),scM);sc.rotation.x=Math.PI/2;sc.position.y=2.57;sm.add(sc);
+        const brim=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.07,16),cM);brim.position.y=3.36;sm.add(brim);
+        const band=new THREE.Mesh(new THREE.CylinderGeometry(0.40,0.40,0.14,16),gM);band.position.y=3.45;sm.add(band);
+        const top=new THREE.Mesh(new THREE.CylinderGeometry(0.37,0.39,0.56,16),cM);top.position.y=3.74;sm.add(top);
+        const armL=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.048,1.05,6),tM);armL.position.set(-0.88,2.22,0);armL.rotation.z=1.05;sm.add(armL);
+        const w=new THREE.Group();w.position.set(0.62,2.15,0);const armR=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.048,1.08,6),tM);armR.position.set(0.42,0.25,0);armR.rotation.z=-0.95;w.add(armR);sm.add(w);
+        worldScene.add(sm); return w;
+      }
+      function addChalet(x, z, rotY, s=1) {
+        const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=rotY; g.scale.setScalar(s);
+        const w=new THREE.Mesh(new THREE.BoxGeometry(5.2,3.4,4.2), chaletWallMat); w.position.y=1.7; g.add(w);
+        const r=new THREE.Mesh(new THREE.ConeGeometry(4.6,2.6,4), roofMat); r.position.y=4.6; r.rotation.y=Math.PI/4; r.scale.set(1.05,1,0.88); g.add(r);
+        [-1.3,1.3].forEach((wx)=>{ const win=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1), winGlowMat); win.position.set(wx,1.8,2.13); g.add(win); });
+        const door=new THREE.Mesh(new THREE.PlaneGeometry(0.95,1.8), new THREE.MeshBasicMaterial({color:0x381d14})); door.position.set(0,0.9,2.13); g.add(door);
+        worldScene.add(g);
+      }
+      function addSkyBldg(x, z, w, h, d, idx) {
+        const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), bldgMats[idx%3]);
+        m.position.set(x, h*0.5, z); worldScene.add(m);
+        const cap=new THREE.Mesh(new THREE.BoxGeometry(w+0.3,0.4,d+0.3), roofMat);
+        cap.position.set(x, h+0.2, z); worldScene.add(cap);
+      }
+      function addPine(x, z, s=1) {
+        const g=new THREE.Group(); g.position.set(x,0,z); g.scale.setScalar(s);
+        const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.28,1.6,6),trunkMat); tr.position.y=0.8; g.add(tr);
+        [{y:2.1,r:1.6,h:2.3},{y:3.4,r:1.22,h:2.0},{y:4.5,r:0.86,h:1.7}].forEach((t)=>{
+          const c=new THREE.Mesh(new THREE.ConeGeometry(t.r,t.h,7),pineMat); c.position.y=t.y; g.add(c);
+          const cp=new THREE.Mesh(new THREE.ConeGeometry(t.r*0.75,t.h*0.44,7),pineSnowMat); cp.position.y=t.y+t.h*0.31; g.add(cp);
+        });
+        worldScene.add(g);
+      }
+      function addCrystalCluster(x, z, s=1, m=0) {
+        const g=new THREE.Group(); g.position.set(x,-0.1,z);
+        for(let k=0;k<3;k++){ const h=(1.8+((m+k)%3)*1.1)*s*(k===0?1.3:0.8), r=(0.28+k*0.07)*s; const geo=new THREE.OctahedronGeometry(r,0); geo.scale(1,h/(r*2),1); const sh=new THREE.Mesh(geo,crystalMats[(m+k)%3]); sh.position.set((k-1)*0.6*s,h*0.36,0); sh.rotation.set((k-1)*0.2,m+k,(k-1)*0.16); g.add(sh); }
+        worldScene.add(g);
+      }
+      function addLamp(x, z) {
+        const g=new THREE.Group(); g.position.set(x,0,z);
+        const p=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.10,4.2,7),postMat); p.position.y=2.1; g.add(p);
+        const b=new THREE.Mesh(new THREE.SphereGeometry(0.26,8,8),lanternMat); b.position.y=4.3; g.add(b);
+        const sp=new THREE.Sprite(lampSpriteMat); sp.scale.set(3.4,3.4,1); sp.position.y=4.3; g.add(sp);
+        worldScene.add(g);
+      }
+      function addRoadArch(z, color) {
+        if ([-600, -1200, -1850, -2450, -2992].some((cz) => Math.abs(cz - z) < 32)) return;
+        const cx=roadCenterX(z), yaw=-Math.atan(roadSlopeDXDZ(z));
+        const arch=new THREE.Mesh(new THREE.TorusGeometry(6.4,0.22,8,28,Math.PI), new THREE.MeshBasicMaterial({color}));
+        arch.position.set(cx, 0.2, z); arch.rotation.y=yaw; worldScene.add(arch);
+      }
+
+      // 1) Spawn Village (z = +22 to -600): Snowmen + Cozy Alpine Chalets + Crystals + Pines
+      const smWavePivot = addSnowman(-4.8, 13.0, 1.05, 0.72);
+      addSnowman(5.2, -5.0, 0.85, -0.82);
+      for (let z = 12; z >= -580; z -= 36) {
+        const cx = roadCenterX(z), s = (Math.floor(-z/36)%2===0)?-1:1;
+        addLamp(cx + s*5.8, z);
+        if (z > -200 || z % 72 === 0) addChalet(cx - s*13.5, z, s*1.4, 1.0 + (Math.abs(z)%3)*0.12);
+        addCrystalCluster(cx + s*8.2, z - 8, 1.05, Math.abs(z)%3);
+        addPine(cx + s*14.5, z + 10, 1.15);
+      }
+
+      // 2) Crystal Valley Arches (z = -600 to -1200)
+      for (let z = -600; z >= -1190; z -= 38) {
+        const cx = roadCenterX(z), sd = (Math.floor(-z/38)%2===0)?-1:1;
+        addCrystalCluster(cx - 8.4, z, 1.55, Math.abs(z)%3);
+        addCrystalCluster(cx + 8.4, z + 10, 1.65, (Math.abs(z)+1)%3);
+        if (Math.abs(z) % 114 < 38) addRoadArch(z, Math.abs(z)%2===0?0x9ee8ff:0xffb0d0);
+        addLamp(cx + sd*5.8, z);
+      }
+
+      // 3) Deep Aurora Pine Forest (z = -1200 to -1800)
+      for (let z = -1210; z >= -1790; z -= 26) {
+        const cx = roadCenterX(z), sd = (Math.floor(-z/26)%2===0)?-1:1;
+        addPine(cx - 9.2, z, 1.35 + (Math.abs(z)%3)*0.22);
+        addPine(cx + 9.4, z - 6, 1.25 + (Math.abs(z)%2)*0.3);
+        addPine(cx - 16.5, z + 5, 1.85);
+        addPine(cx + 16.8, z - 4, 1.75);
+        if (Math.abs(z) % 52 < 26) addLamp(cx + sd*5.8, z);
+      }
+
+      // 4) Frozen River Crossing + Illuminated Bridge + Towering Mountain Hills (z = -1800 to -2440)
+      const riverMat = new THREE.MeshPhysicalMaterial({ map:createRiverTex(), color:0x66ccff, roughness:0.12, metalness:0.25, clearcoat:1.0, emissive:0x0e2a48, emissiveIntensity:0.45 });
+      const river = new THREE.Mesh(new THREE.PlaneGeometry(240, 44), riverMat);
+      river.rotation.x = -Math.PI/2; river.position.set(roadCenterX(-1850), 0.01, -1850); worldScene.add(river);
+      // Sleek golden alpine bridge arches over the river!
+      [-1832, -1850, -1868].forEach((bz)=>addRoadArch(bz, 0xf2d291));
+      const peakGeo = new THREE.ConeGeometry(28, 36, 7);
+      for (let z = -1820; z >= -2420; z -= 42) {
+        const cx = roadCenterX(z), sd = (Math.floor(-z/42)%2===0)?-1:1;
+        const mL = new THREE.Mesh(peakGeo, snowMat); mL.position.set(cx - 50, 15, z); mL.scale.set(1.15, 0.9 + (Math.abs(z)%3)*0.22, 1.2); worldScene.add(mL);
+        const mR = new THREE.Mesh(peakGeo, snowMat); mR.position.set(cx + 52, 16, z - 12); mR.scale.set(1.1, 1.0 + (Math.abs(z)%2)*0.25, 1.3); worldScene.add(mR);
+        addCrystalCluster(cx + sd*9.0, z, 1.25, 0);
+        addLamp(cx + sd*5.8, z);
+      }
+
+      // 5) Winter City Skyline Buildings & Golden Lantern Road (z = -2440 to -2965)
+      for (let z = -2450; z >= -2950; z -= 34) {
+        const cx = roadCenterX(z), sd = (Math.floor(-z/34)%2===0)?-1:1;
+        addSkyBldg(cx - 14.5, z, 7.5 + (Math.abs(z)%3)*2.0, 14 + (Math.abs(z)%4)*5.5, 8.0, Math.abs(z)%3);
+        addSkyBldg(cx + 15.0, z - 8, 7.5 + (Math.abs(z)%2)*2.5, 16 + (Math.abs(z)%3)*6.0, 8.0, (Math.abs(z)+1)%3);
+        addLamp(cx - 5.6, z); addLamp(cx + 5.6, z);
+        if (Math.abs(z) % 102 < 34) addRoadArch(z, 0xf2d291);
+      }
+
+      // ===== REAL 2022 LOTUS EMIRA GT4 (Parked at z = -22!) =====
+      const carRoot = new THREE.Group(); carRoot.position.set(0,0,CAR_SPAWN_Z);
+      const carChassis = new THREE.Group(); carRoot.add(carChassis); worldScene.add(carRoot);
+      const hlL=new THREE.SpotLight(0xf4f9ff,62,56,Math.PI/4.4,0.56,1.2); hlL.position.set(-0.72,0.65,-2.0); hlL.target.position.set(-0.9,0,-32); carChassis.add(hlL); carChassis.add(hlL.target);
+      const hlR=new THREE.SpotLight(0xf4f9ff,62,56,Math.PI/4.4,0.56,1.2); hlR.position.set(0.72,0.65,-2.0); hlR.target.position.set(0.9,0,-32); carChassis.add(hlR); carChassis.add(hlR.target);
+      const brakePoolL=new THREE.PointLight(0xff1e4d,4.2,4.5,2.2); brakePoolL.position.set(-0.62,0.72,2.55); carChassis.add(brakePoolL);
+      const brakePoolR=new THREE.PointLight(0xff1e4d,4.2,4.5,2.2); brakePoolR.position.set(0.62,0.72,2.55); carChassis.add(brakePoolR);
+      const carRim=new THREE.PointLight(0xfff0d4,24,16,1.4); carRim.position.set(2.0,4.0,1.5); carRoot.add(carRim);
+      const carRing=new THREE.Mesh(new THREE.RingGeometry(2.65,2.90,48), new THREE.MeshBasicMaterial({color:0xf2d291,transparent:true,opacity:0.82,side:THREE.DoubleSide}));
+      carRing.rotation.x=-Math.PI/2; carRing.position.y=0.06; carRoot.add(carRing);
+
+      const carWheelPivots=[]; let carLoaded=false;
+      function b64ToBuf(b64){ const bin=atob(b64),len=bin.length,u=new Uint8Array(len); for(let i=0;i<len;i++) u[i]=bin.charCodeAt(i); return u.buffer; }
+      function mountLoadedLotus(gltf){
+        const savedPos=carRoot.position.clone(),savedRot=carRoot.rotation.clone();
+        carRoot.position.set(0,0,0);carRoot.rotation.set(0,0,0);carChassis.position.set(0,0,0);carChassis.rotation.set(0,0,0);
+        const model=gltf.scene; model.scale.setScalar(2.52); model.rotation.y=Math.PI; model.position.set(0,-0.013*2.52,0);
+        carChassis.add(model); carRoot.updateMatrixWorld(true);
+        const buckets={FL:{m:[],f:true},FR:{m:[],f:true},RL:{m:[],f:false},RR:{m:[],f:false}};
+        model.traverse((obj)=>{
+          if(!obj.isMesh) return; const mn=(obj.material&&obj.material.name)||'';
+          if(mn.includes('CarPaint_01')&&obj.material){ obj.material.color.setHex(0xd4143f);obj.material.metalness=0.62;obj.material.roughness=0.16;if('clearcoat'in obj.material){obj.material.clearcoat=1.0;obj.material.clearcoatRoughness=0.06;}obj.material.emissive.setHex(0x28020b);obj.material.emissiveIntensity=0.35;obj.material.envMapIntensity=1.9;obj.material.needsUpdate=true; }
+          if(mn.includes('GLASS')&&obj.material){ obj.material.envMapIntensity=1.85;obj.material.roughness=0.06;obj.material.color.setHex(0x162233);obj.material.opacity=0.90;obj.material.transparent=true; }
+          if((mn.includes('LGT')||mn.includes('LGT1'))&&obj.material) obj.material.emissiveIntensity=Math.max(obj.material.emissiveIntensity||0,1.45);
+          if(mn.includes('Tires')||mn.includes('Rims1')||mn.includes('Lugnuts')){ const box=new THREE.Box3().setFromObject(obj),c=new THREE.Vector3();box.getCenter(c);buckets[(c.z<0?'F':'R')+(c.x<0?'L':'R')].m.push({obj,c}); }
+        });
+        Object.keys(buckets).forEach((k)=>{ const b=buckets[k];if(!b.m.length)return;const ref=b.m.find((x)=>(x.obj.material?.name||'').includes('Tires'))||b.m[0];const piv=new THREE.Group();piv.position.copy(ref.c);carChassis.add(piv);piv.updateMatrixWorld(true);b.m.forEach((x)=>piv.attach(x.obj));carWheelPivots.push({pivot:piv,isFront:b.f}); });
+        carRoot.position.copy(savedPos);carRoot.rotation.copy(savedRot);carRoot.updateMatrixWorld(true);
+        carLoaded=true; document.getElementById('car-loader').classList.add('hidden');
+      }
+      function loadRealLotus(){
+        const loader = new window.GLTFLoader();
+        const hideLoader = () => { const el = document.getElementById('car-loader'); if(el) el.classList.add('hidden'); };
+        if (window.LOTUS_CAR_URL) {
+          fetch(window.LOTUS_CAR_URL)
+            .then((r) => r.arrayBuffer())
+            .then((buf) => loader.parse(buf, '', mountLoadedLotus, (err) => { console.error(err); hideLoader(); }))
+            .catch((err) => { console.error(err); hideLoader(); });
+        } else if (window.LOTUS_CAR_B64) {
+          try { loader.parse(b64ToBuf(window.LOTUS_CAR_B64), '', mountLoadedLotus, (err) => { console.error(err); hideLoader(); }); }
+          catch (err) { console.error(err); hideLoader(); }
+        } else { hideLoader(); }
+      }
+
+      // Snow spray particle pool
+      const tireSpray=[]; const spGeo=new THREE.SphereGeometry(0.18,7,7);
+      for(let i=0;i<60;i++){ const sp=new THREE.Mesh(spGeo,new THREE.MeshBasicMaterial({color:0xeef5ff,transparent:true,opacity:0.55})); sp.visible=false; sp.userData={life:0,vx:0,vy:0,vz:0}; worldScene.add(sp); tireSpray.push(sp); }
+      function emitSpray(sx,heavy){ for(const sp of tireSpray){ if(sp.userData.life<=0){ sp.visible=true; sp.position.set(carX+Math.cos(carYaw)*sx+Math.sin(carYaw)*1.8,0.2,carZ-Math.sin(carYaw)*sx+Math.cos(carYaw)*1.8); sp.userData.vx=(Math.random()-0.5)*(heavy?3.4:1.6); sp.userData.vy=0.9+Math.random()*(heavy?2.8:1.2); sp.userData.vz=(Math.random()-0.5)*(heavy?3.4:1.6); sp.userData.life=0.40+Math.random()*0.2; sp.scale.setScalar(heavy?1.8:1.0); break; } } }
+
+      // 5 Iconic Physical 3D Checkpoint Gates along the 3.00 KM Route!
+      const CHECKPOINTS = [
+        { idx: 1, z: -600,  km: '0.60 KM', name: 'Crystal Valley',  color: 0x7de4ff, hex: '#7de4ff', cleared: false },
+        { idx: 2, z: -1200, km: '1.20 KM', name: 'Aurora Forest',   color: 0x7ef0c2, hex: '#7ef0c2', cleared: false },
+        { idx: 3, z: -1850, km: '1.85 KM', name: 'Frozen River',    color: 0x5ecbff, hex: '#5ecbff', cleared: false },
+        { idx: 4, z: -2450, km: '2.45 KM', name: 'Winter City',     color: 0xf2d291, hex: '#f2d291', cleared: false },
+        { idx: 5, z: -2992, km: '3.00 KM', name: '2027 Gift Plaza', color: 0xff527e, hex: '#ff527e', cleared: false }
+      ];
+      let clearedCPCount = 0;
+      const cpValEl = document.getElementById('cp-val');
+
+      function makeCheckpointBannerTex(cp) {
+        const c=document.createElement('canvas'); c.width=512; c.height=128; const x=c.getContext('2d');
+        x.fillStyle='rgba(14,16,34,0.92)'; x.fillRect(0,0,512,128);
+        x.strokeStyle=cp.hex; x.lineWidth=6; x.strokeRect(8,8,496,112);
+        x.textAlign='center'; x.textBaseline='middle';
+        x.fillStyle=cp.hex; x.font='800 32px "Cinzel","Bahnschrift",Georgia,serif';
+        x.fillText(`CHECKPOINT ${cp.idx} OF 5`, 256, 44);
+        x.fillStyle='#ffffff'; x.font='700 30px "Plus Jakarta Sans",sans-serif';
+        x.fillText(`${cp.km} • ${cp.name.toUpperCase()}`, 256, 86);
+        const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+      }
+
+      const cpGateMeshes = [];
+      CHECKPOINTS.forEach((cp) => {
+        const cx = roadCenterX(cp.z), yaw = -Math.atan(roadSlopeDXDZ(cp.z));
+        const g = new THREE.Group();
+        g.position.set(cx, 0, cp.z); g.rotation.y = yaw;
+        const pMat = new THREE.MeshStandardMaterial({ color: cp.color, emissive: cp.color, emissiveIntensity: 0.55, roughness: 0.25, metalness: 0.65 });
+        [-5.2, 5.2].forEach((px) => {
+          const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 6.8, 10), pMat);
+          pil.position.set(px, 3.4, 0); g.add(pil);
+          const orb = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 12), lanternMat);
+          orb.position.set(px, 7.0, 0); g.add(orb);
+        });
+        const sign = new THREE.Mesh(new THREE.BoxGeometry(10.8, 1.9, 0.22), new THREE.MeshBasicMaterial({ map: makeCheckpointBannerTex(cp) }));
+        sign.position.set(0, 6.4, 0); g.add(sign);
+        const strip = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 0.85), new THREE.MeshBasicMaterial({ color: cp.color, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
+        strip.rotation.x = -Math.PI/2; strip.position.set(0, 0.08, 0); g.add(strip);
+        worldScene.add(g);
+        cpGateMeshes.push({ cp, strip });
+      });
+
+      // Arrival 2027 Grand Monument & Ruby Gift Box
+      const stopZonePos=new THREE.Vector3(0,0.06,END_Z+4.0);
+      const stopRing=new THREE.Mesh(new THREE.RingGeometry(3.0,3.5,48),new THREE.MeshBasicMaterial({color:0xf2d291,transparent:true,opacity:0.9,side:THREE.DoubleSide})); stopRing.rotation.x=-Math.PI/2; stopRing.position.copy(stopZonePos); worldScene.add(stopRing);
+      const beacon=new THREE.Mesh(new THREE.CylinderGeometry(2.8,3.6,72,32,1,true),new THREE.MeshBasicMaterial({color:0xff7b9c,transparent:true,opacity:0.14,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending})); beacon.position.set(0,36,END_Z+4.0); worldScene.add(beacon);
+      const plazaLight=new THREE.PointLight(0xffd28c,12,24,1.8); plazaLight.position.set(0,7.6,END_Z+1.0); worldScene.add(plazaLight);
+      function makeBannerTex(){ const c=document.createElement('canvas');c.width=1024;c.height=384;const x=c.getContext('2d');const bg=x.createLinearGradient(0,0,1024,384);bg.addColorStop(0,'#2a0819');bg.addColorStop(0.5,'#5e0f2d');bg.addColorStop(1,'#24081e');x.fillStyle=bg;x.fillRect(0,0,1024,384);x.strokeStyle='#f2d291';x.lineWidth=10;x.strokeRect(20,20,984,344);x.strokeStyle='rgba(242,210,145,0.48)';x.lineWidth=3;x.strokeRect(36,36,952,312);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#ffffff';x.font='800 72px "Cinzel","Bahnschrift",Georgia,serif';x.fillText('HAPPY NEW YEAR',512,140);x.fillStyle='#f2d291';x.font='800 132px "Cinzel","Bahnschrift",Georgia,serif';x.fillText('2027',512,260);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t; }
+      const carGoldMat=new THREE.MeshStandardMaterial({color:0xf2d291,roughness:0.25,metalness:0.80});
+      const monument=new THREE.Group(); monument.position.set(0,0,END_Z-6.0);
+      [-4.2,4.2].forEach((px)=>{ const pil=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.24,6.4,14),carGoldMat);pil.position.set(px,3.2,0);monument.add(pil);const fin=new THREE.Mesh(new THREE.OctahedronGeometry(0.36,0),lanternMat);fin.position.set(px,6.65,0);monument.add(fin); });
+      const signBack=new THREE.Mesh(new THREE.BoxGeometry(9.2,3.45,0.36),carGoldMat);signBack.position.set(0,5.05,0);monument.add(signBack);
+      const signFace=new THREE.Mesh(new THREE.PlaneGeometry(8.8,3.2),new THREE.MeshBasicMaterial({map:makeBannerTex()}));signFace.position.set(0,5.05,0.20);monument.add(signFace);
+      worldScene.add(monument);
+      const giftBox=new THREE.Group(); giftBox.position.set(0,0,END_Z-2.1);
+      const boxRed=new THREE.MeshPhysicalMaterial({color:0xa60e37,roughness:0.42,metalness:0.08,clearcoat:0.25});
+      const body=new THREE.Mesh(new THREE.BoxGeometry(1.75,1.38,1.75),boxRed);body.position.y=0.69;giftBox.add(body);
+      const bR1=new THREE.Mesh(new THREE.BoxGeometry(1.80,1.40,0.28),carGoldMat);bR1.position.set(0,0.69,0);giftBox.add(bR1);
+      const bR2=new THREE.Mesh(new THREE.BoxGeometry(0.28,1.40,1.80),carGoldMat);bR2.position.set(0,0.69,0);giftBox.add(bR2);
+      const boxLidPivot=new THREE.Group();boxLidPivot.position.set(0,1.40,-0.92);
+      const lid=new THREE.Mesh(new THREE.BoxGeometry(1.92,0.34,1.92),boxRed);lid.position.set(0,0.17,0.92);boxLidPivot.add(lid);
+      const lr1=new THREE.Mesh(new THREE.BoxGeometry(1.96,0.36,0.30),carGoldMat);lr1.position.set(0,0.17,0.92);boxLidPivot.add(lr1);
+      const lr2=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.36,1.96),carGoldMat);lr2.position.set(0,0.17,0.92);boxLidPivot.add(lr2);
+      [-0.28,0.28].forEach((bx,bi)=>{const l=new THREE.Mesh(new THREE.TorusGeometry(0.26,0.068,10,18),carGoldMat);l.position.set(bx,0.44,0.92);l.rotation.set(0,bi===0?0.3:-0.3,bi===0?0.4:-0.4);boxLidPivot.add(l);});
+      giftBox.add(boxLidPivot);
+      const boxGlowCore=new THREE.Mesh(new THREE.SphereGeometry(0.65,16,16),new THREE.MeshBasicMaterial({color:0xffe49c,transparent:true,opacity:0}));boxGlowCore.position.y=1.25;giftBox.add(boxGlowCore);
+      worldScene.add(giftBox);
+
+      const snowCount=520, snowArr=new Float32Array(snowCount*3), snowSpd=[];
+      for(let i=0;i<snowCount;i++){snowArr[i*3]=(wRng()-0.5)*46;snowArr[i*3+1]=wRng()*18;snowArr[i*3+2]=(wRng()-0.5)*56;snowSpd.push(0.9+wRng()*1.2);}
+      const snowGeo=new THREE.BufferGeometry(); snowGeo.setAttribute('position',new THREE.Float32BufferAttribute(snowArr,3));
+      const snowPts=new THREE.Points(snowGeo,new THREE.PointsMaterial({map:makeGlowSprite('rgba(255,255,255,1)','rgba(232,244,255,0.75)','rgba(255,255,255,0)'),color:0xffffff,size:0.26,transparent:true,opacity:0.86,depthWrite:false}));
+      worldScene.add(snowPts);
+
+      /* =====================================================================
+         7. SCENE B: SILKY SPHERICAL-WHORL VELVET RED ROSE (Act 5)
+         ZERO origami creases, ZERO cross-petal intersections!
+         ===================================================================== */
+      const roseScene=new THREE.Scene(); const roseCam=new THREE.PerspectiveCamera(34,16/9,0.1,60); roseCam.position.set(-0.85, 2.75, 5.55);
+      const rpmrem=new THREE.PMREMGenerator(renderer),renv=new THREE.Scene();renv.background=new THREE.Color(0x16040e);
+      [{p:[0,9,3],s:[12,5,1],c:0xffd8c6},{p:[9,2,2],s:[8,8,1],c:0xd9486c},{p:[-9,3,-1],s:[8,8,1],c:0x6e2c4e},{p:[0,3,-10],s:[14,6,1],c:0xffb8a0}].forEach((pn)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(pn.s[0],pn.s[1]),new THREE.MeshBasicMaterial({color:pn.c,side:THREE.DoubleSide}));m.position.set(...pn.p);m.lookAt(0,0,0);renv.add(m);});
+      roseScene.environment=rpmrem.fromScene(renv,0.11).texture;roseScene.environmentIntensity=0.30;rpmrem.dispose();
+      roseScene.add(new THREE.HemisphereLight(0xffe4d6,0x3c0618,1.12));
+      const rKey=new THREE.DirectionalLight(0xfff1e0,2.25);rKey.position.set(3.6,7.0,4.5);roseScene.add(rKey);
+      const rFill=new THREE.DirectionalLight(0xffa4b8,0.92);rFill.position.set(-4.8,2.8,3.6);roseScene.add(rFill);
+      const rRim=new THREE.DirectionalLight(0xffb2c4,2.15);rRim.position.set(-0.6,5.4,-4.4);roseScene.add(rRim);
+      const rUnder=new THREE.PointLight(0xd41646,3.2,8.0,1.8);rUnder.position.set(1.2,0.15,2.0);roseScene.add(rUnder);
+      const rCore=new THREE.PointLight(0xffcfa6,2.4,5.0,2.0);rCore.position.set(1.38,2.35,0.65);roseScene.add(rCore);
+      function makePetalTex(){
+        const s=512,cC=document.createElement('canvas');cC.width=cC.height=s;const c=cC.getContext('2d');
+        const g=c.createLinearGradient(0,s,0,0);
+        g.addColorStop(0,'#210008'); g.addColorStop(0.20,'#540217'); g.addColorStop(0.48,'#94082a');
+        g.addColorStop(0.76,'#c9143f'); g.addColorStop(0.92,'#e32d58'); g.addColorStop(1,'#ff7c9b');
+        c.fillStyle=g;c.fillRect(0,0,s,s);
+        const rim=c.createRadialGradient(s*0.5,s*0.02,s*0.05,s*0.5,s*0.35,s*0.62);
+        rim.addColorStop(0,'rgba(255,190,206,0.22)'); rim.addColorStop(1,'rgba(255,190,206,0)');
+        c.fillStyle=rim; c.fillRect(0,0,s,s);
+        const sideL=c.createLinearGradient(0,0,s*0.26,0);sideL.addColorStop(0,'rgba(32,0,10,0.34)');sideL.addColorStop(1,'rgba(32,0,10,0)');c.fillStyle=sideL;c.fillRect(0,0,s*0.26,s);
+        const sideR=c.createLinearGradient(s,0,s*0.74,0);sideR.addColorStop(0,'rgba(32,0,10,0.34)');sideR.addColorStop(1,'rgba(32,0,10,0)');c.fillStyle=sideR;c.fillRect(s*0.74,0,s*0.26,s);
+        const bC=document.createElement('canvas');bC.width=bC.height=s;const b=bC.getContext('2d');b.fillStyle='#808080';b.fillRect(0,0,s,s);
+        for(let i=0;i<36;i++){
+          const t=(i/35)*2-1;
+          c.strokeStyle=i%2===0?'rgba(42,1,12,0.16)':'rgba(255,165,186,0.08)';c.lineWidth=i%4===0?1.6:0.8;
+          c.beginPath();c.moveTo(s*0.5,s);c.bezierCurveTo(s*(0.5+t*0.10),s*0.68,s*(0.5+t*0.32),s*0.34,s*(0.5+t*0.48),s*0.04);c.stroke();
+          b.strokeStyle=i%2===0?'rgba(148,148,148,0.28)':'rgba(108,108,108,0.20)';b.lineWidth=i%4===0?1.7:0.8;
+          b.beginPath();c.moveTo(s*0.5,s);c.bezierCurveTo(s*(0.5+t*0.10),s*0.68,s*(0.5+t*0.32),s*0.34,s*(0.5+t*0.48),s*0.04);b.stroke();
+        }
+        const rr=mulberry32(42027);
+        for(let i=0;i<9000;i++){const px=rr()*s,py=rr()*s,v=118+Math.floor(rr()*20);b.fillStyle='rgb('+v+','+v+','+v+')';b.fillRect(px,py,2,2);c.fillStyle=rr()>0.5?'rgba(255,190,206,0.028)':'rgba(24,0,8,0.038)';c.fillRect(px,py,2,2);}
+        const rC=document.createElement('canvas');rC.width=rC.height=s;const r=rC.getContext('2d');
+        const rg=r.createLinearGradient(0,s,0,0);rg.addColorStop(0,'#f6f6f6');rg.addColorStop(0.6,'#e8e8e8');rg.addColorStop(1,'#d4d4d4');r.fillStyle=rg;r.fillRect(0,0,s,s);
+        const col=new THREE.CanvasTexture(cC);col.colorSpace=THREE.SRGBColorSpace;
+        return{col,bump:new THREE.CanvasTexture(bC),rough:new THREE.CanvasTexture(rC)};
+      }
+      function makeLeafTex(){ const s=256,cC=document.createElement('canvas');cC.width=cC.height=s;const c=cC.getContext('2d');const g=c.createLinearGradient(0,s,0,0);g.addColorStop(0,'#0e2412');g.addColorStop(0.45,'#194220');g.addColorStop(0.85,'#265b29');g.addColorStop(1,'#365224');c.fillStyle=g;c.fillRect(0,0,s,s);c.strokeStyle='rgba(128,172,88,0.42)';c.lineWidth=3;c.beginPath();c.moveTo(s*0.5,s);c.lineTo(s*0.5,s*0.04);c.stroke();const t=new THREE.CanvasTexture(cC);t.colorSpace=THREE.SRGBColorSpace;return t; }
+      function makeWrappedPetalGeo(o) {
+        const uS = 18, vS = 16, pos = [], uv = [], idx = [];
+        for (let iv = 0; iv <= vS; iv++) {
+          const v = iv / vS;
+          const spanShape = Math.sin(Math.pow(v, 0.52) * Math.PI);
+          const angularSpan = o.angSpan * (0.28 + 0.72 * Math.pow(spanShape, 0.58));
+          const sFlare = Math.sin(v * Math.PI * 0.55);
+          const curlT = Math.max(0, (v - 0.62) / 0.38);
+          const smoothCurl = curlT * curlT * (3 - 2 * curlT);
+          const rBase = o.r0 + o.flare * Math.pow(sFlare, 1.15) + o.curlOut * smoothCurl;
+          const yBase = o.y0 + o.h * (v - 0.08 * o.curlOut * smoothCurl * smoothCurl);
+          for (let iu = 0; iu <= uS; iu++) {
+            const un = iu / uS, u = un * 2 - 1, au = Math.abs(u);
+            const shingle = u * o.shingle * Math.pow(v, 0.6);
+            const edgeDrop = -Math.pow(au, 2.2) * o.h * (0.06 + 0.14 * Math.pow(v, 1.8));
+            const rLipExtra = smoothCurl * o.curlOut * (0.35 * (1 - au * au));
+            const ruffle = Math.sin(u * Math.PI * 1.4 + o.seed) * o.ruffle * v * v;
+            const theta = u * angularSpan * 0.5;
+            const r = rBase + rLipExtra + shingle + ruffle;
+            pos.push(Math.sin(theta) * r, yBase + edgeDrop, -Math.cos(theta) * r);
+            uv.push(un, v);
+          }
+        }
+        const st = uS + 1;
+        for (let iv = 0; iv < vS; iv++) for (let iu = 0; iu < uS; iu++) {
+          const a = iv*st+iu, b = a+1, c = a+st, d = c+1;
+          idx.push(a, c, b, b, c, d);
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+        g.setIndex(idx); g.computeVertexNormals();
+        return g;
+      }
+      function makeLeafletGeo(L=1.02,W=0.58){ const uS=12,vS=18,pos=[],uv=[],idx=[];for(let iv=0;iv<=vS;iv++){const v=iv/vS,bs=Math.sin(Math.pow(v,0.78)*Math.PI),teeth=(v>0.12&&v<0.94)?(Math.sin(v*Math.PI*16)>0?0.065:-0.025):0,hw=W*0.5*(bs+teeth*bs);for(let iu=0;iu<=uS;iu++){const un=iu/uS,u=un*2-1;pos.push(u*hw,v*L,Math.abs(u)*0.075*bs-Math.pow(v,1.8)*0.28*L);uv.push(un,v);}}const st=uS+1;for(let iv=0;iv<vS;iv++)for(let iu=0;iu<uS;iu++){const a=iv*st+iu,b=a+1,c=a+st,d=c+1;idx.push(a,c,b,b,c,d);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g; }
+      function makeSepalGeo(){ const uS=8,vS=14,pos=[],uv=[],idx=[];for(let iv=0;iv<=vS;iv++){const v=iv/vS,hw=0.20*Math.pow(1-v,0.85)*(0.65+0.55*Math.sin(v*Math.PI*0.7));for(let iu=0;iu<=uS;iu++){const un=iu/uS,u=un*2-1;pos.push(u*hw,v*1.38,Math.pow(v,1.6)*0.58-Math.abs(u)*0.04);uv.push(un,v);}}const st=uS+1;for(let iv=0;iv<vS;iv++)for(let iu=0;iu<uS;iu++){const a=iv*st+iu,b=a+1,c=a+st,d=c+1;idx.push(a,c,b,b,c,d);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g; }
+      const rRng=mulberry32(202701),pTex=makePetalTex(),lTex=makeLeafTex();
+      const roseRoot=new THREE.Group();roseRoot.position.set(1.42,0.06,0);roseRoot.scale.setScalar(0.88);roseScene.add(roseRoot);
+      const bloomGroup=new THREE.Group();bloomGroup.position.set(0,0.86,0);bloomGroup.rotation.set(0.28,0,-0.05);roseRoot.add(bloomGroup);
+      const rGlow=new THREE.Mesh(new THREE.PlaneGeometry(5.6,5.6),new THREE.MeshBasicMaterial({map:makeGlowSprite('rgba(225,42,84,0.32)','rgba(130,18,48,0.14)','rgba(0,0,0,0)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));rGlow.position.set(1.42,0.98,-1.8);roseScene.add(rGlow);
+      const rubyGeo = new THREE.OctahedronGeometry(0.10, 1);
+      const rubyMat = new THREE.MeshPhysicalMaterial({ color:0xe61442, emissive:0x8c0824, emissiveIntensity:0.95, roughness:0.10, metalness:0.18, transparent:true, opacity:0.92, clearcoat:1.0, flatShading:true });
+      const rubyCore = new THREE.Mesh(rubyGeo, rubyMat);
+      rubyCore.position.set(0, 0.34, 0); rubyCore.scale.set(1, 0.85, 1);
+      bloomGroup.add(rubyCore);
+      const stMat=new THREE.MeshStandardMaterial({color:0xffd98a,emissive:0xa65e14,emissiveIntensity:0.75,roughness:0.35,metalness:0.45}),stGeo=new THREE.SphereGeometry(0.022,8,8);
+      for(let i=0;i<14;i++){const a=i*2.399963,r=0.09+Math.sqrt(i/14)*0.07;const m=new THREE.Mesh(stGeo,stMat);m.position.set(Math.cos(a)*r,0.38+rRng()*0.06,Math.sin(a)*r);bloomGroup.add(m);}
+      const roseHitTargets=[],petalMeshes=[];
+      const dewMat=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.62,roughness:0.03,metalness:0.12,envMapIntensity:2.2,clearcoat:1.0}),dewGeo=new THREE.SphereGeometry(0.036,10,10);
+      const whorls = [
+        { count: 3, r0: 0.12, flare: 0.09, h: 0.80, y0: 0.06, angSpan: 2.35, curlOut: 0.04, shingle: 0.022, col: 0x5c0117, sheen: 0xff4772, em: 0x26010a, bd: 0.08 },
+        { count: 4, r0: 0.19, flare: 0.15, h: 0.90, y0: 0.04, angSpan: 2.02, curlOut: 0.08, shingle: 0.026, col: 0x7d0422, sheen: 0xff5980, em: 0x2c010d, bd: 0.12 },
+        { count: 5, r0: 0.27, flare: 0.22, h: 0.99, y0: 0.02, angSpan: 1.72, curlOut: 0.14, shingle: 0.030, col: 0x9c072d, sheen: 0xff6a8e, em: 0x2b020d, bd: 0.16 },
+        { count: 6, r0: 0.36, flare: 0.32, h: 1.07, y0: 0.00, angSpan: 1.48, curlOut: 0.22, shingle: 0.032, col: 0xb50c36, sheen: 0xff7898, em: 0x24020c, bd: 0.20 },
+        { count: 7, r0: 0.45, flare: 0.44, h: 1.12, y0:-0.02, angSpan: 1.32, curlOut: 0.30, shingle: 0.034, col: 0xc91340, sheen: 0xff88a5, em: 0x1e0109, bd: 0.25 },
+        { count: 8, r0: 0.54, flare: 0.58, h: 1.15, y0:-0.05, angSpan: 1.22, curlOut: 0.38, shingle: 0.036, col: 0xb80f3a, sheen: 0xff7f9e, em: 0x1a0108, bd: 0.30 },
+        { count: 9, r0: 0.62, flare: 0.72, h: 1.16, y0:-0.08, angSpan: 1.14, curlOut: 0.46, shingle: 0.038, col: 0xa20b32, sheen: 0xff7092, em: 0x160107, bd: 0.35 }
+      ];
+      let gIdx = 0;
+      whorls.forEach((wh, wi) => {
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: wh.col, map: pTex.col, bumpMap: pTex.bump, bumpScale: 0.010,
+          roughnessMap: pTex.rough, roughness: 0.92, metalness: 0.0,
+          sheen: 1.0, sheenRoughness: 0.52, sheenColor: new THREE.Color(wh.sheen),
+          clearcoat: 0.0, emissive: new THREE.Color(wh.em), emissiveIntensity: 0.36, side: THREE.DoubleSide
+        });
+        const phaseOff = wi * 0.68;
+        for (let i = 0; i < wh.count; i++) {
+          const theta = phaseOff + (i / wh.count) * Math.PI * 2 + (rRng() - 0.5) * 0.05;
+          const rJit = wh.r0 + (rRng() - 0.5) * 0.010 + (i / wh.count) * 0.012;
+          const geo = makeWrappedPetalGeo({
+            r0: rJit, flare: wh.flare * (0.95 + rRng() * 0.10), h: wh.h * (0.96 + rRng() * 0.08),
+            y0: wh.y0 + (rRng() - 0.5) * 0.018, angSpan: wh.angSpan * (0.95 + rRng() * 0.10),
+            curlOut: wh.curlOut * (0.92 + rRng() * 0.16), shingle: wh.shingle,
+            ruffle: 0.010 + wi * 0.004, seed: gIdx + 1
+          });
+          const piv = new THREE.Group(); piv.rotation.order = 'YXZ'; piv.rotation.y = theta;
+          const hold = new THREE.Group();
+          const restTilt = wi * 0.045;
+          hold.rotation.x = -restTilt;
+          const mesh = new THREE.Mesh(geo, mat);
+          hold.add(mesh); piv.add(hold); bloomGroup.add(piv);
+          if ((wi === 4 && (i === 1 || i === 5)) || (wi === 5 && (i === 2 || i === 6)) || (wi === 6 && i === 3)) {
+            const drop = new THREE.Mesh(dewGeo, dewMat);
+            const dv = 0.70, ds = 0.75 + rRng() * 0.4;
+            const dr = rJit + wh.flare * Math.pow(Math.sin(dv * Math.PI * 0.55), 1.15) + 0.06;
+            drop.scale.set(ds * 1.05, ds * 0.85, ds * 0.78);
+            drop.position.set(0.08, wh.y0 + wh.h * dv, -dr);
+            hold.add(drop);
+          }
+          roseHitTargets.push(mesh);
+          petalMeshes.push({ holder: hold, restTilt, bloomDelta: wh.bd, phase: rRng() * 6.28 });
+          gIdx++;
+        }
+      });
+      const greenMat=new THREE.MeshPhysicalMaterial({color:0x32622e,map:lTex,roughness:0.58,clearcoat:0.15,side:THREE.DoubleSide});
+      const recep=new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0.06,-0.58),new THREE.Vector2(0.10,-0.44),new THREE.Vector2(0.28,-0.24),new THREE.Vector2(0.42,-0.10),new THREE.Vector2(0.36,0.02),new THREE.Vector2(0.20,0.05)],24),greenMat);bloomGroup.add(recep);roseHitTargets.push(recep);
+      const sepGeo=makeSepalGeo();for(let s=0;s<5;s++){const sp=new THREE.Group();sp.rotation.y=(s/5)*Math.PI*2+0.35;const m=new THREE.Mesh(sepGeo,greenMat);m.position.set(0,-0.18,-0.36);m.rotation.x=-2.28+(rRng()-0.5)*0.12;sp.add(m);bloomGroup.add(sp);}
+      const stemCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0.72,-0.12),new THREE.Vector3(-0.08,-0.25,-0.02),new THREE.Vector3(0.12,-1.25,0.06),new THREE.Vector3(-0.06,-2.55,0.02)]);
+      roseRoot.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve,40,0.072,14,false),greenMat));
+      const thornGeo=new THREE.ConeGeometry(0.036,0.14,8);thornGeo.translate(0,0.06,0);const thornMat=new THREE.MeshStandardMaterial({color:0x5c2429,roughness:0.52});
+      [{t:0.28,a:0.6},{t:0.44,a:2.8},{t:0.59,a:-1.1},{t:0.74,a:1.9},{t:0.86,a:-2.4}].forEach(({t,a})=>{const p=stemCurve.getPointAt(t),th=new THREE.Mesh(thornGeo,thornMat);th.position.copy(p);th.rotation.y=a;th.rotation.z=-1.25;th.position.x+=Math.cos(a)*0.055;th.position.z+=Math.sin(a)*0.055;roseRoot.add(th);});
+      const lfGeo=makeLeafletGeo();function addLeafBranch(t,yaw,pitch,scale){const b=new THREE.Group();b.position.copy(stemCurve.getPointAt(t));b.rotation.set(pitch,yaw,0);b.scale.setScalar(scale);const pc=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(0,0.16,0.28),new THREE.Vector3(0,0.12,0.62)]);b.add(new THREE.Mesh(new THREE.TubeGeometry(pc,10,0.022,8,false),greenMat));const lm=new THREE.Mesh(lfGeo,greenMat);lm.position.set(0,0.12,0.58);lm.rotation.x=1.48;b.add(lm);const ll=new THREE.Mesh(lfGeo,greenMat);ll.scale.setScalar(0.72);ll.position.set(-0.08,0.14,0.34);ll.rotation.set(1.38,-0.15,0.92);b.add(ll);const lr=new THREE.Mesh(lfGeo,greenMat);lr.scale.setScalar(0.72);lr.position.set(0.08,0.14,0.34);lr.rotation.set(1.38,0.15,-0.92);b.add(lr);roseRoot.add(b);}
+      addLeafBranch(0.38,1.38,0.18,1.00);addLeafBranch(0.58,-1.52,0.24,0.92);addLeafBranch(0.75,0.95,0.30,0.78);
+      // Replace sharp fan fragments with soft golden stardust motes floating gracefully around the ruby rose!
+      const floatPetals=[];
+      const rdCount=180, rdPos=new Float32Array(rdCount*3);
+      for(let i=0;i<rdCount;i++){ rdPos[i*3]=-0.3+rRng()*5.4; rdPos[i*3+1]=(rRng()-0.45)*5.6; rdPos[i*3+2]=-2.2+rRng()*4.0; }
+      const rdGeo=new THREE.BufferGeometry(); rdGeo.setAttribute('position',new THREE.Float32BufferAttribute(rdPos,3));
+      const roseDust=new THREE.Points(rdGeo,new THREE.PointsMaterial({ color:0xffdf9e, map:makeGlowSprite('rgba(255,244,210,1)','rgba(255,204,132,0.55)','rgba(255,170,180,0)'), size:0.12, transparent:true, opacity:0.82, depthWrite:false, blending:THREE.AdditiveBlending }));
+      roseScene.add(roseDust);
+
+      /* =====================================================================
+         8. STATE, CONTROLS, TIGHT CHASE CAMERA & HIGH-SPEED 280 KM/H PHYSICS!
+         ===================================================================== */
+      let currentAct='world', inCar=false, autoDriving=false, arrivedAtMonument=false, boxOpened=false;
+      let eyeX=0.0, eyeZ=SPAWN_Z, eyeYaw=0.0, eyePitch=-0.02, bobPhase=0;
+      let carX=0.0, carZ=CAR_SPAWN_Z, carYaw=0.0, carSpeed=0, carVelX=0, carVelZ=0, wheelSteerAngle=0, steerVisual=0, chassisPitch=0, chassisRoll=0, camFollowYaw=0;
+      let giftOpenProgress=0;
+      let rYaw=-0.28, rPitch=0.24, tRYaw=-0.28, tRPitch=0.24, bloomProg=0, tBloom=0;
+      let isDragging=false, dragMoved=false, downPos={x:0,y:0}, mouseNdc={x:0,y:0};
+
+      const keys=Object.create(null); const touchPedal={gas:false,brake:false,drift:false,left:false,right:false};
+      function bindPedal(id,key){ const el=document.getElementById(id); const on=(e)=>{e.preventDefault();e.stopPropagation();sound.ensure();touchPedal[key]=true;el.classList.add('pressed');}; const off=(e)=>{e.preventDefault();e.stopPropagation();touchPedal[key]=false;el.classList.remove('pressed');}; el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off);el.addEventListener('pointerleave',off); }
+      bindPedal('pedal-gas','gas'); bindPedal('pedal-brake','brake'); bindPedal('pedal-drift','drift');
+      bindPedal('steer-left','left'); bindPedal('steer-right','right');
+      window.addEventListener('keydown',(e)=>{ const k=e.key.toLowerCase();keys[k]=true;if(k==='e'||k==='f'){if(currentAct==='world'&&!inCar&&!arrivedAtMonument&&distToCar()<8.5)enterCar();else if(currentAct==='world'&&!inCar&&(arrivedAtMonument||distToBox()<8.5)&&!boxOpened)openGiftBox();} });
+      window.addEventListener('keyup',(e)=>{ keys[e.key.toLowerCase()]=false; });
+
+      const joyZone=document.getElementById('joystick-zone'), joyKnob=document.getElementById('joystick-knob');
+      let joyActive=false, joyVec={x:0,y:0};
+      function updateJoy(cx,cy){ const r=joyZone.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2,maxR=r.width*0.34;let dx=cx-ox,dy=cy-oy;const len=Math.hypot(dx,dy);if(len>maxR){dx=(dx/len)*maxR;dy=(dy/len)*maxR;}joyVec.x=dx/maxR;joyVec.y=dy/maxR;joyKnob.style.transform=`translate(${dx}px,${dy}px)`; }
+      joyZone.addEventListener('pointerdown',(e)=>{e.stopPropagation();joyActive=true;joyZone.setPointerCapture(e.pointerId);sound.ensure();updateJoy(e.clientX,e.clientY);});
+      joyZone.addEventListener('pointermove',(e)=>{if(joyActive)updateJoy(e.clientX,e.clientY);});
+      const relJoy=()=>{joyActive=false;joyVec.x=0;joyVec.y=0;joyKnob.style.transform='translate(0px,0px)';};
+      joyZone.addEventListener('pointerup',relJoy);joyZone.addEventListener('pointercancel',relJoy);
+
+      canvas.addEventListener('pointerdown',(e)=>{isDragging=true;dragMoved=false;downPos={x:e.clientX,y:e.clientY};sound.ensure();});
+      window.addEventListener('pointermove',(e)=>{
+        const rect=canvas.getBoundingClientRect(); mouseNdc={x:((e.clientX-rect.left)/rect.width)*2-1,y:-((e.clientY-rect.top)/rect.height)*2+1};
+        if(isDragging){ const dx=e.clientX-downPos.x,dy=e.clientY-downPos.y;if(Math.hypot(dx,dy)>4)dragMoved=true;if(currentAct==='world'&&!inCar){eyeYaw-=dx*0.0052;eyePitch=THREE.MathUtils.clamp(eyePitch-dy*0.0040,-0.45,0.52);downPos={x:e.clientX,y:e.clientY};}else if(currentAct==='rose'){tRYaw+=dx*0.0065;tRPitch=THREE.MathUtils.clamp(tRPitch+dy*0.0045,-0.35,0.85);downPos={x:e.clientX,y:e.clientY};} }
+        if(currentAct==='rose'&&!isDragging){ raycaster.setFromCamera(mouseNdc,roseCam);const hits=raycaster.intersectObjects(roseHitTargets,false);canvas.classList.toggle('hovering-interact',hits.length>0);tBloom=hits.length>0?0.22:0.0; }
+      });
+      window.addEventListener('pointerup',(e)=>{ if(!isDragging)return;isDragging=false;if(dragMoved)return;const rect=canvas.getBoundingClientRect(),ndc={x:((e.clientX-rect.left)/rect.width)*2-1,y:-((e.clientY-rect.top)/rect.height)*2+1};if(currentAct==='rose'){raycaster.setFromCamera(ndc,roseCam);if(raycaster.intersectObjects(roseHitTargets,false).length>0)openLifafaFromRose();}else if(currentAct==='world'&&!inCar){raycaster.setFromCamera(ndc,worldCam);if(!arrivedAtMonument&&raycaster.intersectObject(carRoot,true).length>0&&distToCar()<18)enterCar();else if((arrivedAtMonument||distToBox()<14)&&raycaster.intersectObject(giftBox,true).length>0&&!boxOpened)openGiftBox();} });
+
+      function distToCar(){ return Math.hypot(eyeX-carX, eyeZ-carZ); }
+      function distToBox(){ return Math.hypot(eyeX-giftBox.position.x, eyeZ-giftBox.position.z); }
+
+      const missionPill=document.getElementById('mission-pill'), enterCarBtn=document.getElementById('enter-car-btn'), autoDriveBtn=document.getElementById('auto-drive-btn'), autoDriveLabel=document.getElementById('auto-drive-label');
+      const openBoxBtn=document.getElementById('open-box-btn'), gtaSpeedo=document.getElementById('gta-speedo'), pedalRow=document.getElementById('pedal-row'), steerRow=document.getElementById('steer-row'), fpsDot=document.getElementById('fps-dot');
+      const blurBg=document.getElementById('world-blur-bg'), envelopeWrap=document.getElementById('envelope-wrap'), speedValEl=document.getElementById('speed-val'), distValEl=document.getElementById('dist-val'), kmFillEl=document.getElementById('km-bar-fill');
+      let envelopeOpening=false;
+
+      function setAct(name){ currentAct=name; stageEl.dataset.act=name; ['world','celebration','rose','lifafa','letter','outro'].forEach((a)=>document.getElementById('act-'+a).classList.toggle('active',a===name)); blurBg.classList.toggle('visible',name==='rose'||name==='lifafa'||name==='letter'); if(name!=='world'){sound.updateEngine(false,0,false);fullMapOverlay.classList.remove('open');speedBlurEl.style.opacity='0';} if(name!=='outro')animateWords(name); }
+      function enterCar(){ if(inCar||arrivedAtMonument)return; inCar=true; autoDriving=false; carX=roadCenterX(carZ); carYaw=0; carSpeed=0; carVelX=0; carVelZ=0; wheelSteerAngle=0; camFollowYaw=0; lastTrackX=carX; lastTrackZ=carZ; mmAcc=0.2; drawMiniMap(carX,carZ,carYaw); sound.carChime(); fpsDot.classList.add('hidden'); joyZone.classList.add('hidden'); relJoy(); steerRow.classList.add('show'); enterCarBtn.classList.remove('show'); autoDriveBtn.classList.add('show'); autoDriveLabel.textContent='Auto Drive 3km →'; gtaSpeedo.classList.add('show'); pedalRow.classList.add('show'); missionPill.textContent='Snow mein kahin bhi drive karo • Map marker tak pahuncho!'; showLandmarkToast('0.03 km • Open-World Snow Drive Started'); }
+      // Automatic cinematic exit-door -> walk-to-gift-box -> auto-open sequence!
+      let autoExitActive = false, autoExitT = 0;
+      let autoMapCloseTimer = null;
+      function startAutoExitSequence() {
+        if (autoExitActive || boxOpened) return;
+        autoExitActive = true; autoExitT = 0;
+        fullMapOverlay.classList.remove('open');
+        openBoxBtn.classList.remove('show');
+        missionPill.textContent = 'Car se utar ke Gift Box ke paas ja rahi ho...';
+        sound.playDoorExit();
+      }
+
+      function arriveAtGiftPlaza(showMapAutomatically=true){ inCar=false; autoDriving=false; arrivedAtMonument=true; carSpeed=0; carVelX=0; carVelZ=0; wheelSteerAngle=0; carX=0; carZ=END_Z+4.0; carYaw=0; carRoot.position.set(carX,0,carZ); carRoot.rotation.y=0; carChassis.rotation.set(0,0,0); hlL.intensity=hlR.intensity=10; eyeX=-0.55; eyeZ=END_Z+3.8; eyeYaw=0.1; eyePitch=0.0; fpsDot.classList.remove('hidden'); joyZone.classList.remove('hidden'); steerRow.classList.remove('show'); enterCarBtn.classList.remove('show'); autoDriveBtn.classList.remove('show'); gtaSpeedo.classList.remove('show'); pedalRow.classList.remove('show'); speedBlurEl.style.opacity='0'; document.getElementById('joystick-hint').textContent='Walk • WASD'; missionPill.textContent='3.00 KM complete! Darwaza khul raha hai...'; sound.updateEngine(false,0,false,0); sound.chime(659.25,1.3,0.14); clearTimeout(autoMapCloseTimer); if(showMapAutomatically){renderFullMapModal(END_Z,'3.00 KM COMPLETE!','Ab khud car se utar kar Gift Box khulega!');fullMapOverlay.classList.add('open');autoMapCloseTimer=setTimeout(startAutoExitSequence,2800);} else { startAutoExitSequence(); } }
+      let celebTimer=null;
+      function openGiftBox(){
+        if(boxOpened)return; boxOpened=true; openBoxBtn.classList.remove('show'); fullMapOverlay.classList.remove('open');
+        missionPill.textContent='Happy New Year 2027!'; sound.giftOpen();
+        const yearStrip = document.getElementById('year-strip');
+        if(yearStrip) yearStrip.classList.remove('rolled');
+        spawnConfettiBurst(0.5,0.56,96); spawnConfettiBurst(0.18,0.68,54); spawnConfettiBurst(0.82,0.68,54);
+        spawnFirework(0.24,0.24,58,false); spawnFirework(0.76,0.22,58,true);
+        setTimeout(()=>spawnFirework(0.5,0.16,66,false),300);
+        setTimeout(()=>{
+          setAct('celebration');
+          spawnFirework(0.18,0.26,52,false); spawnFirework(0.82,0.24,52,true);
+          // 2026 -> 2027 Rolling Odometer Slot-Scroll!
+          setTimeout(()=>{
+            sound.playOdometerRoll();
+            if(yearStrip) yearStrip.classList.add('rolled');
+          }, 520);
+          setTimeout(()=>{
+            sound.playCelebrationFanfare();
+            spawnConfettiBurst(0.22,0.44,68); spawnConfettiBurst(0.78,0.44,68);
+            spawnFirework(0.5,0.18,74,true); spawnFirework(0.32,0.28,54,false); spawnFirework(0.68,0.26,54,false);
+          }, 1480);
+          celebTimer=setTimeout(()=>{if(currentAct==='celebration')transitionToRose();},5200);
+        },650);
+      }
+      function captureWorldBlur(){ try{renderer.render(worldScene,worldCam);blurBg.src=canvas.toDataURL('image/jpeg',0.80);}catch(_){} }
+      function transitionToRose(){ clearTimeout(celebTimer); confetti.length=0; bursts.length=0; captureWorldBlur(); renderer.setClearColor(0x000000,0); renderer.clear(); tBloom=0; setAct('rose'); sound.roseBloom(); spawnFirework(0.72,0.26,38,false); }
+      function openLifafaFromRose(){ tBloom=1; sound.roseBloom(); spawnFirework(0.68,0.34,48,false); setTimeout(()=>{envelopeWrap.classList.remove('opening');envelopeOpening=false;setAct('lifafa');},560); }
+      function openEnvelope(){ if(currentAct!=='lifafa'||envelopeOpening)return; envelopeOpening=true; sound.waxOpen(); envelopeWrap.classList.add('opening'); spawnFirework(0.5,0.34,44,false); setTimeout(()=>{setAct('letter');spawnFirework(0.2,0.22,42,false);spawnFirework(0.8,0.20,42,false);},950); }
+
+      const wishList=[{h:'MAY 2027 BE KIND TO YOU',s:'Har subah nayi khushi aur nayi umeed lekar aaye.'},{h:'KEEP SMILING ALWAYS',s:'Teri hansi aur teri masti kabhi kam na ho, pagli.'},{h:'TO 4 YEARS & BEYOND',s:'Chahe saal badle, hamari dosti hamesha waisi hi rahe.'},{h:'LOVE & PRAYERS',s:'Bhagwan tujhe aur Shivam ko hamesha khush rakhe.'}];
+      let outroTimers=[]; function clearOutro(){outroTimers.forEach(clearTimeout);outroTimers=[];}
+      function startOutro(){ clearOutro(); const out=document.getElementById('act-outro'),ws=document.getElementById('wish-slot'),wh=document.getElementById('wish-head'),wsub=document.getElementById('wish-sub'),bs=document.getElementById('bye-stage'),bw=document.getElementById('bye-word'),bsub=document.getElementById('bye-sub'),dl=document.getElementById('dot-l'),dr=document.getElementById('dot-r'),sa=document.getElementById('smile-arc'),rb=document.getElementById('replay-all-btn'); out.classList.remove('pure-black');bs.classList.remove('visible');bw.classList.remove('show');bsub.classList.remove('show');dl.classList.remove('show');dr.classList.remove('show');sa.classList.remove('show');rb.classList.remove('show');ws.classList.remove('visible'); setAct('outro'); let t=450; wishList.forEach((w)=>{outroTimers.push(setTimeout(()=>{wh.textContent=w.h;wsub.textContent=w.s;ws.classList.add('visible');sound.chime(523.25+Math.random()*130,1.3,0.08);},t));outroTimers.push(setTimeout(()=>{ws.classList.remove('visible');},t+2350));t+=2950;}); outroTimers.push(setTimeout(()=>{out.classList.add('pure-black');bs.classList.add('visible');},t+200)); outroTimers.push(setTimeout(()=>{bw.classList.add('show');bsub.classList.add('show');},t+1150)); outroTimers.push(setTimeout(()=>{bw.classList.remove('show');bsub.classList.remove('show');},t+3350)); outroTimers.push(setTimeout(()=>{dl.classList.add('show');dr.classList.add('show');sound.finalSmileChord();},t+4150)); outroTimers.push(setTimeout(()=>{sa.classList.add('show');},t+4750)); outroTimers.push(setTimeout(()=>{rb.classList.add('show');},t+6400)); }
+      function fullRestart(){ clearOutro();clearTimeout(celebTimer);clearTimeout(autoMapCloseTimer);autoExitActive=false;autoExitT=0;confetti.length=0;bursts.length=0;inCar=false;autoDriving=false;arrivedAtMonument=false;boxOpened=false;giftOpenProgress=0;lastLandmarkIdx=0;clearedCPCount=0;trackIdx=0;trackMesh.count=0;carTrail.length=0;lastTrailDist=0;CHECKPOINTS.forEach((c)=>{c.cleared=false;});cpGateMeshes.forEach((m)=>{m.strip.material.opacity=0.85;});if(cpValEl)cpValEl.textContent='CP 0/5';carX=0;carZ=CAR_SPAWN_Z;carYaw=0;carSpeed=0;carVelX=0;carVelZ=0;wheelSteerAngle=0;camFollowYaw=0;steerVisual=0;chassisPitch=0;chassisRoll=0;lastTrackX=carX;lastTrackZ=carZ;carRoot.position.set(carX,0,carZ);carRoot.rotation.y=0;carChassis.rotation.set(0,0,0);hlL.intensity=hlR.intensity=62;eyeX=0;eyeZ=SPAWN_Z;eyeYaw=0;eyePitch=-0.02;boxLidPivot.rotation.x=0;boxGlowCore.material.opacity=0;envelopeWrap.classList.remove('opening');envelopeOpening=false;fullMapOverlay.classList.remove('open');joyZone.classList.remove('hidden');steerRow.classList.remove('show');enterCarBtn.classList.remove('show');autoDriveBtn.classList.remove('show');openBoxBtn.classList.remove('show');gtaSpeedo.classList.remove('show');pedalRow.classList.remove('show');fpsDot.classList.remove('hidden');missionPill.textContent='Car mein baitho • Walk ahead (46m)';setAct('world'); }
+
+      enterCarBtn.addEventListener('click',enterCar);
+      autoDriveBtn.addEventListener('click',()=>{autoDriving=!autoDriving;autoDriveLabel.textContent=autoDriving?'Auto Drive: ON':'Auto Drive 3km →';sound.carChime();});
+      openBoxBtn.addEventListener('click',openGiftBox);
+      document.getElementById('to-rose-btn').addEventListener('click',transitionToRose);
+      document.getElementById('open-rose-btn').addEventListener('click',openLifafaFromRose);
+      envelopeWrap.addEventListener('click',openEnvelope);
+      envelopeWrap.addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}});
+      document.getElementById('wax-seal-btn').addEventListener('click',(e)=>{e.stopPropagation();openEnvelope();});
+      document.getElementById('open-envelope-btn').addEventListener('click',openEnvelope);
+      document.getElementById('back-to-rose-btn').addEventListener('click',()=>{tBloom=0;setAct('rose');});
+      document.getElementById('replay-rose-btn').addEventListener('click',()=>{tBloom=0;setAct('rose');});
+      document.getElementById('celebrate-btn').addEventListener('click',()=>{spawnFirework(0.2,0.22,54,true);setTimeout(()=>spawnFirework(0.8,0.18,54,true),220);setTimeout(()=>spawnFirework(0.5,0.14,58,true),440);});
+      document.getElementById('to-wishes-btn').addEventListener('click',startOutro);
+      document.getElementById('replay-all-btn').addEventListener('click',fullRestart);
+      document.getElementById('act-lifafa').addEventListener('pointermove',(e)=>{if(currentAct!=='lifafa'||envelopeOpening)return;const r=stageEl.getBoundingClientRect(),nx=((e.clientX-r.left)/r.width-0.5)*2,ny=((e.clientY-r.top)/r.height-0.5)*2;envelopeWrap.style.transform=`translateY(-0.4cqh) rotateY(${(nx*10).toFixed(2)}deg) rotateX(${(-ny*8).toFixed(2)}deg)`;});
+
+      function resizeAll(){ resizeFx(); const r=stageEl.getBoundingClientRect(),w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height)); renderer.setSize(w,h,false); worldCam.aspect=w/h; worldCam.updateProjectionMatrix(); roseCam.aspect=w/h; roseCam.updateProjectionMatrix(); }
+      window.addEventListener('resize', resizeAll); resizeAll(); animateWords('world');
+
+      let last=performance.now(), elapsed=0, sprayAcc=0, hudAcc=0, mmAcc=0.1;
+      let forcedBlurIntensity = 0;
+
+      function tick(now) {
+        requestAnimationFrame(tick);
+      setTimeout(loadRealLotus, 40);
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now; elapsed += dt;
+
+        let speedIntensity = forcedBlurIntensity;
+        if (currentAct==='world' && inCar && !boxOpened) {
+          speedIntensity = THREE.MathUtils.clamp((Math.abs(carSpeed) - 18) / 56, 0, 1);
+        }
+        updateFx(dt, speedIntensity);
+
+        if (currentAct==='world' || currentAct==='celebration') {
+          skyMat.uniforms.uTime.value = elapsed;
+          smWavePivot.rotation.z = Math.sin(elapsed*2.8)*0.25;
+          crystalMats.forEach((m,i)=>{ m.emissiveIntensity = 0.42 + 0.14*Math.sin(elapsed*1.4+i*1.7); });
+          carRing.scale.setScalar(1 + 0.05*Math.sin(elapsed*3.0));
+          stopRing.scale.setScalar(1 + 0.06*Math.sin(elapsed*2.6));
+          carRing.visible = !inCar && !arrivedAtMonument && !boxOpened;
+
+          for (const sp of tireSpray) {
+            if (sp.userData.life > 0) { sp.userData.life -= dt; sp.position.x+=sp.userData.vx*dt; sp.position.y+=sp.userData.vy*dt; sp.position.z+=sp.userData.vz*dt; sp.userData.vy-=4.2*dt; sp.material.opacity=Math.max(0,sp.userData.life*0.92); if(sp.userData.life<=0) sp.visible=false; }
+          }
+          if (boxOpened) { giftOpenProgress=Math.min(1,giftOpenProgress+dt*2.2); const ease=1-Math.pow(1-giftOpenProgress,3); boxLidPivot.rotation.x=-ease*1.72; boxGlowCore.material.opacity=Math.min(0.88,ease*0.9); }
+          else giftBox.position.y = Math.sin(elapsed*2.2)*0.05;
+
+          let ix=inCar?0:joyVec.x, iy=inCar?0:joyVec.y;
+          if(keys['a']||keys['arrowleft']||touchPedal.left) ix-=1;
+          if(keys['d']||keys['arrowright']||touchPedal.right) ix+=1;
+          if(keys['w']||keys['arrowup']||touchPedal.gas) iy-=1;
+          if(keys['s']||keys['arrowdown']||touchPedal.brake) iy+=1;
+          ix=THREE.MathUtils.clamp(ix,-1,1); iy=THREE.MathUtils.clamp(iy,-1,1);
+
+          let activeX=eyeX, activeZ=eyeZ, activeYaw=eyeYaw;
+
+          if (currentAct==='world' && !boxOpened) {
+            if (autoExitActive) {
+              // Phase 0..1.1s: step out of driver's door to the left!
+              // Phase 1.1..2.3s: walk forward along left fender past the car nose!
+              // Phase 2.3..3.4s: curve right in front of the Ruby Gift Box!
+              // Phase 3.4s: automatically open the Gift Box!
+              autoExitT += dt;
+              sound.updateEngine(false,0,false,0);
+              if (autoExitT < 1.1) {
+                const p = autoExitT / 1.1, e = 1 - Math.pow(1 - p, 2);
+                eyeX = THREE.MathUtils.lerp(-0.45, -2.15, e);
+                eyeZ = THREE.MathUtils.lerp(END_Z + 3.8, END_Z + 3.7, e);
+                const ey = THREE.MathUtils.lerp(1.18, 1.68, e);
+                worldCam.position.set(eyeX, ey, eyeZ);
+                worldCam.lookAt(THREE.MathUtils.lerp(-2.5, -0.8, e), 1.35, END_Z - 2.6);
+              } else if (autoExitT < 2.35) {
+                const p = (autoExitT - 1.1) / 1.25;
+                eyeX = -2.15;
+                eyeZ = THREE.MathUtils.lerp(END_Z + 3.7, END_Z + 0.9, p);
+                const stepBob = Math.sin(autoExitT * 9.5) * 0.055;
+                worldCam.position.set(eyeX, 1.68 + stepBob, eyeZ);
+                worldCam.lookAt(-0.4, 1.55, END_Z - 3.6);
+              } else if (autoExitT < 3.45) {
+                const p = (autoExitT - 2.35) / 1.1, e = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+                eyeX = THREE.MathUtils.lerp(-2.15, 0.0, e);
+                eyeZ = THREE.MathUtils.lerp(END_Z + 0.9, END_Z + 0.35, e);
+                const stepBob = Math.sin(autoExitT * 9.5) * 0.055;
+                worldCam.position.set(eyeX, 1.68 + stepBob, eyeZ);
+                worldCam.lookAt(0, 1.65, END_Z - 4.2);
+              } else {
+                autoExitActive = false;
+                openGiftBox();
+              }
+              activeX = eyeX; activeZ = eyeZ; activeYaw = 0;
+            } else if (!inCar) {
+              sound.updateEngine(false,0,false);
+              const fwd=-iy, right=ix, moving=Math.hypot(fwd,right)>0.08;
+              if (moving && !fullMapOverlay.classList.contains('open')) {
+                const spd=6.4, vx=(-Math.sin(eyeYaw)*fwd+Math.cos(eyeYaw)*right)*spd, vz=(-Math.cos(eyeYaw)*fwd-Math.sin(eyeYaw)*right)*spd;
+                eyeZ=THREE.MathUtils.clamp(eyeZ+vz*dt,END_Z-18,SPAWN_Z+32);
+                const rc=roadCenterX(eyeZ); eyeX=THREE.MathUtils.clamp(eyeX+vx*dt,rc-140,rc+140);
+                bobPhase+=dt*9.5;
+              }
+              const bob=moving?Math.sin(bobPhase)*0.055:Math.sin(elapsed*1.6)*0.012;
+              worldCam.position.set(eyeX,1.68+bob,eyeZ);
+              if (Math.abs(worldCam.fov - 56) > 0.15) { worldCam.fov=THREE.MathUtils.lerp(worldCam.fov,56,5*dt); worldCam.updateProjectionMatrix(); }
+              worldCam.lookAt(eyeX-Math.sin(eyeYaw)*Math.cos(eyePitch)*10, 1.68+bob+Math.sin(eyePitch)*10, eyeZ-Math.cos(eyeYaw)*Math.cos(eyePitch)*10);
+              const dCar=distToCar(), nearCar=!arrivedAtMonument&&dCar<8.5, nearBox=arrivedAtMonument||distToBox()<8.0;
+              enterCarBtn.classList.toggle('show',nearCar&&!nearBox); openBoxBtn.classList.toggle('show',nearBox);
+              if(nearBox) missionPill.textContent='3.00 KM complete! Click "Open Gift Box"!';
+              else if(nearCar) missionPill.textContent='Car mein baitho • Tap button or click car!';
+              else missionPill.textContent=`Car mein baitho • Walk ahead (${Math.round(dCar)}m)`;
+              activeX=eyeX; activeZ=eyeZ; activeYaw=eyeYaw;
+            } else {
+              // REAL ACKERMANN BICYCLE VEHICLE PHYSICS!
+              // Front wheels turn left/right; car body naturally arcs where the front tires point (never tank-spins!)
+              const handbrake = !!(keys[' '] || touchPedal.drift);
+              const steerIn = -ix; // +1 = left, -1 = right
+              const gas = autoDriving || iy < -0.05;
+              const brake = !autoDriving && iy > 0.05;
+              const WHEELBASE = 2.53; // Exact measured Lotus Emira GT4 axle wheelbase (1.35 - (-1.18))!
+              let tPitch = 0;
+
+              // Speed-sensitive max steering angle (~28° parking -> ~11° at 280 KM/H for rock-solid control!)
+              const speedAbs = Math.hypot(carVelX, carVelZ);
+              const maxSteer = THREE.MathUtils.lerp(0.49, 0.19, Math.min(1, speedAbs / 68));
+              let targetSteer = steerIn * maxSteer;
+
+              // Local forward & right basis vectors (heading 0 faces -Z)
+              const fwdX = -Math.sin(carYaw), fwdZ = -Math.cos(carYaw);
+              const rightX = Math.cos(carYaw), rightZ = -Math.sin(carYaw);
+
+              let vLong = carVelX * fwdX + carVelZ * fwdZ; // forward speed along hood
+              let vLat = carVelX * rightX + carVelZ * rightZ; // lateral slide (drift!)
+
+              if (autoDriving) {
+                const lookZ = Math.max(END_Z, carZ - 18.0);
+                const dx = roadCenterX(lookZ) - carX, dz = lookZ - carZ;
+                const tgtYaw = Math.atan2(-dx, -dz);
+                let yawErr = tgtYaw - carYaw;
+                while (yawErr > Math.PI) yawErr -= Math.PI * 2;
+                while (yawErr < -Math.PI) yawErr += Math.PI * 2;
+                targetSteer = THREE.MathUtils.clamp(yawErr * 1.45, -maxSteer, maxSteer);
+                const targetSpd = 70.0 - Math.min(1, Math.abs(yawErr) * 1.8) * 18.0;
+                vLong = THREE.MathUtils.lerp(vLong, targetSpd, dt * 2.4);
+                tPitch = -0.022;
+              } else {
+                if (brake) {
+                  if (vLong > 2.2) { vLong -= 56 * dt; tPitch = 0.046; }
+                  else vLong = Math.max(-18, vLong - 22 * dt);
+                } else if (gas) {
+                  const thr = Math.max(0.55, -iy);
+                  vLong = Math.min(77.8, vLong + 44 * thr * dt);
+                  tPitch = -0.032;
+                } else {
+                  vLong *= Math.pow(0.68, dt); // smooth coasting drag
+                }
+                if (handbrake) { vLong *= Math.pow(0.45, dt); tPitch = 0.038; }
+              }
+
+              // Smooth physical steering rack with self-centering caster return!
+              const rackRate = Math.abs(targetSteer) > 0.01 ? 8.5 : 10.5;
+              wheelSteerAngle = THREE.MathUtils.lerp(wheelSteerAngle, targetSteer, Math.min(1, dt * rackRate));
+              steerVisual = wheelSteerAngle / 0.49;
+
+              const offRoadDist = Math.abs(carX - roadCenterX(carZ));
+              const onSnowNow = offRoadDist > 4.25;
+              const latGrip = handbrake ? 1.85 : (autoDriving ? 9.0 : (onSnowNow ? 4.2 : 6.8));
+              vLat *= Math.exp(-latGrip * dt);
+
+              if (Math.abs(vLong) > 0.15) {
+                const steerTan = Math.tan(wheelSteerAngle);
+                const driftBoost = handbrake ? 1.38 : (onSnowNow ? 1.12 : 1.0);
+                const yawRate = (vLong / WHEELBASE) * steerTan * driftBoost;
+                carYaw += yawRate * dt;
+              }
+              if (onSnowNow && !autoDriving) vLong *= Math.pow(0.94, dt);
+
+              const nFwdX = -Math.sin(carYaw), nFwdZ = -Math.cos(carYaw);
+              const nRightX = Math.cos(carYaw), nRightZ = -Math.sin(carYaw);
+              carVelX = nFwdX * vLong + nRightX * vLat;
+              carVelZ = nFwdZ * vLong + nRightZ * vLat;
+              carSpeed = vLong;
+
+              carX += carVelX * dt;
+              carZ = THREE.MathUtils.clamp(carZ + carVelZ * dt, END_Z - 35, 52);
+
+              // TRUE OPEN-WORLD SNOW BOUNDARY (±185m — drive freely anywhere!)
+              const rc = roadCenterX(carZ), off = carX - rc;
+              if (Math.abs(off) > 185) {
+                carX = rc + Math.sign(off) * 185;
+                carVelX *= -0.15;
+              }
+
+              const lateralSlide = Math.min(1, Math.abs(vLat) / 10 + (handbrake && Math.abs(vLong) > 8 ? 0.8 : 0) + (brake && Math.abs(vLong) > 12 ? 0.5 : 0));
+
+              const trDx = carX - lastTrackX, trDz = carZ - lastTrackZ;
+              const trDist = Math.hypot(trDx, trDz);
+              if (trDist >= 0.42) {
+                const moveYaw = Math.atan2(trDx, trDz);
+                stampTireTracks(carX, carZ, carYaw, moveYaw, onSnowNow, handbrake || Math.abs(vLat) > 2.2);
+                lastTrackX = carX; lastTrackZ = carZ;
+                lastTrailDist += trDist;
+                if (lastTrailDist >= 18) {
+                  lastTrailDist = 0;
+                  carTrail.push({ x: carX, z: carZ });
+                  if (carTrail.length > 260) carTrail.shift();
+                }
+              }
+
+              chassisPitch = THREE.MathUtils.lerp(chassisPitch, tPitch, 9*dt);
+              chassisRoll = THREE.MathUtils.lerp(chassisRoll, -Math.sin(wheelSteerAngle)*Math.min(1,Math.abs(vLong)/18)*0.085, 9*dt);
+              carRoot.position.set(carX,0,carZ); carRoot.rotation.y=carYaw;
+              carChassis.rotation.x=chassisPitch; carChassis.rotation.z=chassisRoll;
+
+              const brakingNow = brake || handbrake;
+              brakePoolL.intensity = brakePoolR.intensity = brakingNow ? 24 : 4.2;
+
+              const spin = (vLong * dt) / 0.34;
+              for (const w of carWheelPivots) {
+                w.pivot.rotation.order = 'YXZ';
+                w.pivot.rotation.x -= spin;
+                if (w.isFront) w.pivot.rotation.y = wheelSteerAngle;
+                else w.pivot.rotation.y = 0;
+              }
+
+              sprayAcc += dt;
+              if (Math.abs(vLong) > 6 && sprayAcc > (onSnowNow||handbrake||brake||lateralSlide>0.25 ? 0.015 : 0.048)) {
+                sprayAcc=0; emitSpray(-0.88,onSnowNow||handbrake||brake||lateralSlide>0.25); emitSpray(0.88,onSnowNow||handbrake||brake||lateralSlide>0.25);
+              }
+
+              // Smooth spring-lagged tight close-up chase camera — reveals steering angle & front-end arc naturally!
+              camFollowYaw += (carYaw - camFollowYaw) * Math.min(1, dt * 7.5);
+              const tightDist = 3.90 + Math.min(1, Math.abs(vLong)/78) * 0.28;
+              const shake = speedIntensity * Math.sin(elapsed * 52) * 0.014;
+              worldCam.position.set(
+                carX + Math.sin(camFollowYaw)*tightDist + shake,
+                1.68 + Math.abs(shake)*0.5,
+                carZ + Math.cos(camFollowYaw)*tightDist
+              );
+              worldCam.lookAt(carX - Math.sin(carYaw)*9.5, 1.02, carZ - Math.cos(carYaw)*9.5);
+              const tFov = 58 + Math.min(1, Math.abs(vLong)/78) * 20;
+              if(Math.abs(worldCam.fov-tFov)>0.15){ worldCam.fov=THREE.MathUtils.lerp(worldCam.fov,tFov,8*dt); worldCam.updateProjectionMatrix(); }
+
+              sound.updateEngine(true, Math.abs(vLong), gas && !brake, lateralSlide);
+              // Trigger 5 glowing Checkpoint Gates!
+              for (let ci = 0; ci < CHECKPOINTS.length; ci++) {
+                const cp = CHECKPOINTS[ci];
+                if (!cp.cleared && carZ <= cp.z + 2.0) {
+                  cp.cleared = true; clearedCPCount = Math.min(5, clearedCPCount + 1);
+                  if (cpValEl) cpValEl.textContent = `CP ${clearedCPCount}/5`;
+                  cpGateMeshes[ci].strip.material.opacity = 0.25;
+                  showLandmarkToast(`CHECKPOINT ${cp.idx}/5 CLEARED • ${cp.name}`);
+                  spawnConfettiBurst(0.5, 0.28, 34);
+                  sound.chime(587.33, 0.45, 0.14);
+                  setTimeout(() => sound.chime(880.00, 0.75, 0.14), 85);
+                }
+              }
+              for(let li=LANDMARKS.length-1;li>=0;li--){ if(carZ<=LANDMARKS[li].z&&li>lastLandmarkIdx){ lastLandmarkIdx=li; break; } }
+
+              const destDistM = Math.hypot(carX, carZ - (END_Z + 4.0));
+              const kmRem = destDistM / 1000;
+              const kmDone = Math.max(0, Math.min(3.0, 3.0 - kmRem));
+              hudAcc += dt;
+              if(hudAcc>0.09){ hudAcc=0; speedValEl.textContent=Math.round(Math.abs(carSpeed)*3.6); distValEl.textContent=`DEST ${kmRem.toFixed(2)} KM`; kmFillEl.style.width=`${(kmDone/3.0*100).toFixed(1)}%`; }
+              activeX=carX; activeZ=carZ; activeYaw=carYaw;
+              if(destDistM <= 16.0) arriveAtGiftPlaza(true);
+            }
+          } else {
+            sound.updateEngine(false,0,false);
+            worldCam.position.lerp(new THREE.Vector3(Math.sin(elapsed*0.22)*1.5,2.8,END_Z+9.2),Math.min(1,dt*3.5));
+            worldCam.lookAt(0,2.6,END_Z-4.8);
+            activeX=0; activeZ=END_Z; activeYaw=0;
+          }
+
+          skyGroup.position.set(activeX,0,activeZ);
+          snowPts.position.set(activeX,0,activeZ-14);
+          const sa=snowPts.geometry.attributes.position.array;
+          for(let i=0;i<snowCount;i++){ sa[i*3+1]-=snowSpd[i]*dt; if(sa[i*3+1]<0) sa[i*3+1]=18; }
+          snowPts.geometry.attributes.position.needsUpdate=true;
+          mmAcc = (mmAcc || 0) + dt;
+          if (mmAcc >= 0.08) { mmAcc = 0; drawMiniMap(activeX,activeZ,activeYaw); }
+          renderer.render(worldScene, worldCam);
+        } else if (currentAct==='rose') {
+          if(!isDragging) tRYaw+=dt*0.10;
+          rYaw+=(tRYaw-rYaw)*Math.min(1,dt*6.5); rPitch+=(tRPitch-rPitch)*Math.min(1,dt*6.5); bloomProg+=(tBloom-bloomProg)*Math.min(1,dt*4.2);
+          roseRoot.rotation.y=rYaw+Math.sin(elapsed*0.55)*0.04; roseRoot.rotation.x=rPitch*0.20+mouseNdc.y*0.04; roseRoot.position.y=0.06+Math.sin(elapsed*1.15)*0.045;
+          roseCam.position.set(-0.85+mouseNdc.x*0.16,THREE.MathUtils.lerp(2.75,3.25,bloomProg),THREE.MathUtils.lerp(5.55,4.75,bloomProg)); roseCam.lookAt(0.32,0.92,0);
+          for(let i=0;i<petalMeshes.length;i++){const p=petalMeshes[i];p.holder.rotation.x=-(p.restTilt+bloomProg*p.bloomDelta+Math.sin(elapsed*1.25+p.phase)*0.012);}
+          if(typeof roseDust!=='undefined'){ roseDust.rotation.y = elapsed * 0.04; }
+          renderer.render(roseScene, roseCam);
+        }
+      }
+
+      // QA Verification Hooks for all 5 biomes, Ackermann steering & velvet rose!
+      window.__cardDebug = {
+        isCarLoaded(){ return carLoaded; },
+        getWheelInfo(){ return carWheelPivots.map((w)=>({ isFront:w.isFront, pos:w.pivot.position.toArray().map((n)=>+n.toFixed(2)), steerDeg:+(w.pivot.rotation.y*180/Math.PI).toFixed(1) })); },
+        getState(){ return { act:currentAct, inCar, joyHidden:joyZone.classList.contains('hidden'), steerShown:steerRow.classList.contains('show'), trackCount:trackMesh.count, arrivedAtMonument, autoExitActive, autoExitT:+autoExitT.toFixed(2), boxOpened, carX:+carX.toFixed(2), carZ:+carZ.toFixed(2), carYawDeg:+(carYaw*180/Math.PI).toFixed(2), speedKmh:+(carSpeed*3.6).toFixed(1), wheelSteerDeg:+(wheelSteerAngle*180/Math.PI).toFixed(1) }; },
+        enterCarNow(){ enterCar(); },
+        startAutoExitNow(){ arriveAtGiftPlaza(false); },
+        hasMusicData(){ return Boolean(bgAudio.src && (bgAudio.src.startsWith('data:audio/mpeg') || bgAudio.src.includes('bg_music.mp3'))); },
+        snapOffRoadSnowDemo() {
+          enterCar();
+          const pts = [];
+          for (let i = 0; i <= 42; i++) {
+            const t = i / 42;
+            const px = -2 - Math.sin(t * Math.PI * 1.4) * 14 - t * 18;
+            const pz = CAR_SPAWN_Z - t * 34;
+            pts.push({ x: px, z: pz });
+          }
+          for (let i = 1; i < pts.length; i++) {
+            const dx = pts[i].x - pts[i-1].x, dz = pts[i].z - pts[i-1].z;
+            const yw = Math.atan2(dx, dz);
+            stampTireTracks(pts[i].x, pts[i].z, Math.atan2(-dx, -dz), yw, Math.abs(pts[i].x) > 4.25, true);
+            if (i % 5 === 0) carTrail.push({ x: pts[i].x, z: pts[i].z });
+          }
+          const lastP = pts[pts.length - 1], prevP = pts[pts.length - 2];
+          carX = lastP.x; carZ = lastP.z;
+          carYaw = Math.atan2(-(lastP.x - prevP.x), -(lastP.z - prevP.z));
+          carSpeed = 34; carRoot.position.set(carX, 0, carZ); carRoot.rotation.y = carYaw;
+          worldCam.position.set(carX + Math.sin(carYaw) * 6.5, 2.95, carZ + Math.cos(carYaw) * 6.5);
+          worldCam.lookAt(carX - Math.sin(carYaw) * 5.0, 0.4, carZ - Math.cos(carYaw) * 5.0);
+          skyGroup.position.set(carX, 0, carZ); snowPts.position.set(carX, 0, carZ - 14);
+          drawMiniMap(carX, carZ, carYaw);
+          renderer.render(worldScene, worldCam);
+        },
+        snapDriveAt(z, kmh, toastText) {
+          enterCar();
+          carZ = z; carX = roadCenterX(z);
+          carYaw = -Math.atan(roadSlopeDXDZ(z));
+          carSpeed = kmh / 3.6;
+          forcedBlurIntensity = THREE.MathUtils.clamp((carSpeed - 18) / 56, 0, 1);
+          carRoot.position.set(carX,0,carZ); carRoot.rotation.y=carYaw;
+          speedValEl.textContent = String(kmh);
+          const kmDone = Math.max(0, Math.min(3.0, (CAR_SPAWN_Z-z)/(CAR_SPAWN_Z-END_Z)*3.0));
+          distValEl.textContent = `${kmDone.toFixed(2)} / 3.00 KM`; kmFillEl.style.width = `${(kmDone/3*100).toFixed(1)}%`;
+          if(toastText) showLandmarkToast(toastText);
+          worldCam.fov = 58 + Math.min(1, carSpeed/78)*20; worldCam.updateProjectionMatrix();
+          worldCam.position.set(carX + Math.sin(carYaw)*4.0, 1.66, carZ + Math.cos(carYaw)*4.0);
+          worldCam.lookAt(carX - Math.sin(carYaw)*9.5, 1.02, carZ - Math.cos(carYaw)*9.5);
+          skyGroup.position.set(carX,0,carZ); snowPts.position.set(carX,0,carZ-14);
+          drawMiniMap(carX, carZ, carYaw);
+          renderer.render(worldScene, worldCam);
+        },
+        snapFullMap() {
+          forcedBlurIntensity = 0;
+          arriveAtGiftPlaza(true);
+        },
+        snapYearRoll(rolled) {
+          forcedBlurIntensity = 0; boxOpened = true; openBoxBtn.classList.remove('show'); fullMapOverlay.classList.remove('open');
+          setAct('celebration');
+          const ys = document.getElementById('year-strip');
+          if (ys) ys.classList.toggle('rolled', Boolean(rolled));
+          if (rolled) { spawnConfettiBurst(0.25,0.48,60); spawnConfettiBurst(0.75,0.48,60); spawnFirework(0.22,0.24,52,false); spawnFirework(0.78,0.22,52,false); }
+        },
+        snapRubyRose(bloomOverride) {
+          forcedBlurIntensity = 0;
+          arriveAtGiftPlaza(false); fullMapOverlay.classList.remove('open');
+          autoExitActive = false;
+          worldCam.position.set(1.65,1.68,END_Z+11.5); worldCam.lookAt(0,2.55,END_Z-5.5);
+          captureWorldBlur(); renderer.setClearColor(0x000000,0); renderer.clear();
+          tBloom = bloomProg = typeof bloomOverride === 'number' ? bloomOverride : 0.14;
+          setAct('rose');
+        },
+        snapCarFrontThreeQuarter(angleDeg) {
+          inCar = true; arrivedAtMonument = false; autoExitActive = false;
+          const steerRad = (angleDeg || 0) * Math.PI / 180;
+          wheelSteerAngle = steerRad;
+          for (const w of carWheelPivots) {
+            w.pivot.rotation.order = 'YXZ';
+            w.pivot.rotation.y = w.isFront ? steerRad : 0;
+          }
+          worldCam.position.set(carX - 3.3, 1.35, carZ - 3.5);
+          worldCam.lookAt(carX, 0.55, carZ - 0.6);
+          renderer.render(worldScene, worldCam);
+        }
+      };
+
+      requestAnimationFrame(tick);
+      setTimeout(loadRealLotus, 40);
+    })();
+  </script>
+</body>
+</html>
