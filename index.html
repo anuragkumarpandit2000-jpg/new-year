@@ -381,9 +381,59 @@
     @keyframes popInBtn { from{opacity:0;transform:translateY(14px) scale(0.9);} to{opacity:1;transform:translateY(0) scale(1);} }
     @keyframes envelopeFloat { 0%,100%{transform:translateY(0) rotateZ(-0.4deg);} 50%{transform:translateY(-1.2cqh) rotateZ(0.4deg);} }
     @keyframes heartbeat { 0%,100%{transform:scale(1);} 14%{transform:scale(1.22);} 28%{transform:scale(1);} 42%{transform:scale(1.16);} 70%{transform:scale(1);} }
+
+    /* Mobile 9:16 -> 16:9 Animated Rotate Prompt (Auto-hides in landscape & auto-returns to 9:16 on ending!) */
+    #rotate-overlay {
+      position: fixed; inset: 0; z-index: 9999; display: none;
+      flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      padding: 28px; text-align: center;
+      background: radial-gradient(circle at 50% 40%, #2a1026 0%, #0d1124 58%, #05050d 100%);
+      color: var(--ivory);
+    }
+    @media (orientation: portrait) and (max-width: 900px) {
+      body:not([data-portrait-ending="1"]):not([data-skip-rotate="1"]) #rotate-overlay { display: flex; }
+    }
+    .rotate-phone-stage { position: relative; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; }
+    .rotate-arc { position: absolute; inset: 8px; border-radius: 50%; border: 2px dashed rgba(242,210,145,0.45); animation: softSpin 6s linear infinite; }
+    .rotate-phone-icon {
+      width: 58px; height: 98px; border-radius: 13px;
+      border: 3px solid var(--gold); background: linear-gradient(155deg, rgba(255,245,232,0.16), rgba(194,24,73,0.22));
+      box-shadow: 0 12px 34px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.35);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 6px;
+      animation: tiltToLandscape 2.4s cubic-bezier(0.34, 1.4, 0.5, 1) infinite;
+    }
+    .rotate-phone-notch { width: 18px; height: 3px; border-radius: 3px; background: rgba(255,248,240,0.65); }
+    .rotate-phone-ratio { font-family: var(--font-display); font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.08em; }
+    .rotate-phone-home { width: 12px; height: 3px; border-radius: 3px; background: rgba(242,210,145,0.65); }
+    .rotate-badge { padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(242,210,145,0.48); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); text-transform: uppercase; }
+    .rotate-head { font-family: var(--font-display); font-size: 24px; font-weight: 800; letter-spacing: 0.10em; color: #ffffff; text-transform: uppercase; }
+    .rotate-sub { font-family: var(--font-script); font-size: 28px; color: #fff0db; line-height: 1.15; margin-top: -12px; }
+    .rotate-skip { margin-top: 6px; padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); background: rgba(196,24,72,0.88); color: #fff8f0; font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; cursor: pointer; }
+    @keyframes tiltToLandscape {
+      0%, 16% { transform: rotate(0deg); }
+      48%, 74% { transform: rotate(-90deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes softSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .flip-back-hint { position: absolute; bottom: 13cqh; font-size: 1.45cqh; color: rgba(242,210,145,0.72); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0; transition: opacity 0.9s ease; pointer-events: none; }
+    .flip-back-hint.show { opacity: 1; }
   </style>
 </head>
 <body>
+  <div id="rotate-overlay" role="dialog" aria-label="Rotate phone to landscape">
+    <div class="rotate-badge">9:16 &bull; Rotate &bull; 16:9</div>
+    <div class="rotate-phone-stage">
+      <div class="rotate-arc"></div>
+      <div class="rotate-phone-icon">
+        <span class="rotate-phone-notch"></span>
+        <span class="rotate-phone-ratio" id="rotate-ratio-label">9:16</span>
+        <span class="rotate-phone-home"></span>
+      </div>
+    </div>
+    <h2 class="rotate-head">ROTATE YOUR PHONE</h2>
+    <p class="rotate-sub">Flip horizontally (16:9) for the best snow drive</p>
+    <button class="rotate-skip" id="rotate-continue-btn" type="button">Continue Anyway</button>
+  </div>
   <div class="viewport-shell">
     <main class="stage-16x9" id="stage" data-act="world">
       <img id="world-blur-bg" alt="" aria-hidden="true" />
@@ -1702,8 +1752,29 @@
       const blurBg=document.getElementById('world-blur-bg'), envelopeWrap=document.getElementById('envelope-wrap'), speedValEl=document.getElementById('speed-val'), distValEl=document.getElementById('dist-val'), kmFillEl=document.getElementById('km-bar-fill');
       let envelopeOpening=false;
 
-      function setAct(name){ currentAct=name; stageEl.dataset.act=name; ['world','celebration','rose','lifafa','letter','outro'].forEach((a)=>document.getElementById('act-'+a).classList.toggle('active',a===name)); blurBg.classList.toggle('visible',name==='rose'||name==='lifafa'||name==='letter'); if(name!=='world'){sound.updateEngine(false,0,false);fullMapOverlay.classList.remove('open');speedBlurEl.style.opacity='0';} if(name!=='outro')animateWords(name); }
-      function enterCar(){ if(inCar||arrivedAtMonument)return; inCar=true; autoDriving=false; carX=roadCenterX(carZ); carYaw=0; carSpeed=0; carVelX=0; carVelZ=0; wheelSteerAngle=0; camFollowYaw=0; lastTrackX=carX; lastTrackZ=carZ; mmAcc=0.2; drawMiniMap(carX,carZ,carYaw); sound.carChime(); fpsDot.classList.add('hidden'); joyZone.classList.add('hidden'); relJoy(); steerRow.classList.add('show'); enterCarBtn.classList.remove('show'); autoDriveBtn.classList.add('show'); autoDriveLabel.textContent='Auto Drive 3km →'; gtaSpeedo.classList.add('show'); pedalRow.classList.add('show'); missionPill.textContent='Snow mein kahin bhi drive karo • Map marker tak pahuncho!'; showLandmarkToast('0.03 km • Open-World Snow Drive Started'); }
+      function setAct(name){
+        currentAct=name; stageEl.dataset.act=name;
+        ['world','celebration','rose','lifafa','letter','outro'].forEach((a)=>document.getElementById('act-'+a).classList.toggle('active',a===name));
+        blurBg.classList.toggle('visible',name==='rose'||name==='lifafa'||name==='letter');
+        if(name==='outro'){
+          document.body.dataset.portraitEnding='1';
+          try { if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); if(screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(()=>{}); } catch(_){}
+        } else {
+          delete document.body.dataset.portraitEnding;
+        }
+        if(name!=='world'){sound.updateEngine(false,0,false);fullMapOverlay.classList.remove('open');speedBlurEl.style.opacity='0';}
+        if(name!=='outro')animateWords(name);
+      }
+      document.getElementById('rotate-continue-btn').addEventListener('click', ()=>{
+        document.body.dataset.skipRotate='1';
+        try { if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().then(()=>{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{}); }).catch(()=>{}); } catch(_){}
+        resizeAll();
+      });
+      setInterval(()=>{
+        const lbl=document.getElementById('rotate-ratio-label');
+        if(lbl) lbl.textContent = (window.innerWidth > window.innerHeight) ? '16:9' : ((Math.floor(performance.now()/1200)%2===0)?'9:16':'16:9');
+      }, 600);
+      function enterCar(){ if(inCar||arrivedAtMonument)return; try{ if(screen.orientation&&screen.orientation.lock&&window.innerWidth<=900) screen.orientation.lock('landscape').catch(()=>{}); }catch(_){} inCar=true; autoDriving=false; carX=roadCenterX(carZ); carYaw=0; carSpeed=0; carVelX=0; carVelZ=0; wheelSteerAngle=0; camFollowYaw=0; lastTrackX=carX; lastTrackZ=carZ; mmAcc=0.2; drawMiniMap(carX,carZ,carYaw); sound.carChime(); fpsDot.classList.add('hidden'); joyZone.classList.add('hidden'); relJoy(); steerRow.classList.add('show'); enterCarBtn.classList.remove('show'); autoDriveBtn.classList.add('show'); autoDriveLabel.textContent='Auto Drive 3km →'; gtaSpeedo.classList.add('show'); pedalRow.classList.add('show'); missionPill.textContent='Snow mein kahin bhi drive karo • Map marker tak pahuncho!'; showLandmarkToast('0.03 km • Open-World Snow Drive Started'); }
       // Automatic cinematic exit-door -> walk-to-gift-box -> auto-open sequence!
       let autoExitActive = false, autoExitT = 0;
       let autoMapCloseTimer = null;
@@ -1750,7 +1821,7 @@
       const wishList=[{h:'MAY 2027 BE KIND TO YOU',s:'Har subah nayi khushi aur nayi umeed lekar aaye.'},{h:'KEEP SMILING ALWAYS',s:'Teri hansi aur teri masti kabhi kam na ho, pagli.'},{h:'TO 4 YEARS & BEYOND',s:'Chahe saal badle, hamari dosti hamesha waisi hi rahe.'},{h:'LOVE & PRAYERS',s:'Bhagwan tujhe aur Shivam ko hamesha khush rakhe.'}];
       let outroTimers=[]; function clearOutro(){outroTimers.forEach(clearTimeout);outroTimers=[];}
       function startOutro(){ clearOutro(); const out=document.getElementById('act-outro'),ws=document.getElementById('wish-slot'),wh=document.getElementById('wish-head'),wsub=document.getElementById('wish-sub'),bs=document.getElementById('bye-stage'),bw=document.getElementById('bye-word'),bsub=document.getElementById('bye-sub'),dl=document.getElementById('dot-l'),dr=document.getElementById('dot-r'),sa=document.getElementById('smile-arc'),rb=document.getElementById('replay-all-btn'); out.classList.remove('pure-black');bs.classList.remove('visible');bw.classList.remove('show');bsub.classList.remove('show');dl.classList.remove('show');dr.classList.remove('show');sa.classList.remove('show');rb.classList.remove('show');ws.classList.remove('visible'); setAct('outro'); let t=450; wishList.forEach((w)=>{outroTimers.push(setTimeout(()=>{wh.textContent=w.h;wsub.textContent=w.s;ws.classList.add('visible');sound.chime(523.25+Math.random()*130,1.3,0.08);},t));outroTimers.push(setTimeout(()=>{ws.classList.remove('visible');},t+2350));t+=2950;}); outroTimers.push(setTimeout(()=>{out.classList.add('pure-black');bs.classList.add('visible');},t+200)); outroTimers.push(setTimeout(()=>{bw.classList.add('show');bsub.classList.add('show');},t+1150)); outroTimers.push(setTimeout(()=>{bw.classList.remove('show');bsub.classList.remove('show');},t+3350)); outroTimers.push(setTimeout(()=>{dl.classList.add('show');dr.classList.add('show');sound.finalSmileChord();},t+4150)); outroTimers.push(setTimeout(()=>{sa.classList.add('show');},t+4750)); outroTimers.push(setTimeout(()=>{rb.classList.add('show');},t+6400)); }
-      function fullRestart(){ clearOutro();clearTimeout(celebTimer);clearTimeout(autoMapCloseTimer);autoExitActive=false;autoExitT=0;confetti.length=0;bursts.length=0;inCar=false;autoDriving=false;arrivedAtMonument=false;boxOpened=false;giftOpenProgress=0;lastLandmarkIdx=0;clearedCPCount=0;trackIdx=0;trackMesh.count=0;carTrail.length=0;lastTrailDist=0;CHECKPOINTS.forEach((c)=>{c.cleared=false;});cpGateMeshes.forEach((m)=>{m.strip.material.opacity=0.85;});if(cpValEl)cpValEl.textContent='CP 0/5';carX=0;carZ=CAR_SPAWN_Z;carYaw=0;carSpeed=0;carVelX=0;carVelZ=0;wheelSteerAngle=0;camFollowYaw=0;steerVisual=0;chassisPitch=0;chassisRoll=0;lastTrackX=carX;lastTrackZ=carZ;carRoot.position.set(carX,0,carZ);carRoot.rotation.y=0;carChassis.rotation.set(0,0,0);hlL.intensity=hlR.intensity=62;eyeX=0;eyeZ=SPAWN_Z;eyeYaw=0;eyePitch=-0.02;boxLidPivot.rotation.x=0;boxGlowCore.material.opacity=0;envelopeWrap.classList.remove('opening');envelopeOpening=false;fullMapOverlay.classList.remove('open');joyZone.classList.remove('hidden');steerRow.classList.remove('show');enterCarBtn.classList.remove('show');autoDriveBtn.classList.remove('show');openBoxBtn.classList.remove('show');gtaSpeedo.classList.remove('show');pedalRow.classList.remove('show');fpsDot.classList.remove('hidden');missionPill.textContent='Car mein baitho • Walk ahead (46m)';setAct('world'); }
+      function fullRestart(){ delete document.body.dataset.portraitEnding; delete document.body.dataset.skipRotate; clearOutro();clearTimeout(celebTimer);clearTimeout(autoMapCloseTimer);autoExitActive=false;autoExitT=0;confetti.length=0;bursts.length=0;inCar=false;autoDriving=false;arrivedAtMonument=false;boxOpened=false;giftOpenProgress=0;lastLandmarkIdx=0;clearedCPCount=0;trackIdx=0;trackMesh.count=0;carTrail.length=0;lastTrailDist=0;CHECKPOINTS.forEach((c)=>{c.cleared=false;});cpGateMeshes.forEach((m)=>{m.strip.material.opacity=0.85;});if(cpValEl)cpValEl.textContent='CP 0/5';carX=0;carZ=CAR_SPAWN_Z;carYaw=0;carSpeed=0;carVelX=0;carVelZ=0;wheelSteerAngle=0;camFollowYaw=0;steerVisual=0;chassisPitch=0;chassisRoll=0;lastTrackX=carX;lastTrackZ=carZ;carRoot.position.set(carX,0,carZ);carRoot.rotation.y=0;carChassis.rotation.set(0,0,0);hlL.intensity=hlR.intensity=62;eyeX=0;eyeZ=SPAWN_Z;eyeYaw=0;eyePitch=-0.02;boxLidPivot.rotation.x=0;boxGlowCore.material.opacity=0;envelopeWrap.classList.remove('opening');envelopeOpening=false;fullMapOverlay.classList.remove('open');joyZone.classList.remove('hidden');steerRow.classList.remove('show');enterCarBtn.classList.remove('show');autoDriveBtn.classList.remove('show');openBoxBtn.classList.remove('show');gtaSpeedo.classList.remove('show');pedalRow.classList.remove('show');fpsDot.classList.remove('hidden');missionPill.textContent='Car mein baitho • Walk ahead (46m)';setAct('world'); }
 
       enterCarBtn.addEventListener('click',enterCar);
       autoDriveBtn.addEventListener('click',()=>{autoDriving=!autoDriving;autoDriveLabel.textContent=autoDriving?'Auto Drive: ON':'Auto Drive 3km →';sound.carChime();});
