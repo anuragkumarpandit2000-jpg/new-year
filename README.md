@@ -1,3 +1,3 @@
 # Happy New Year 2027 — For Annushree
 
-Interactive 3D New Year card built with Three.js (open-world snow drive, real 2022 Lotus Emira GT4, 5 scenic biomes & checkpoints, twin snow tire tracks, automatic arrival sequence, `2026 → 2027` odometer celebration, 3D velvet rose, wax-sealed lifafa, personal letter & smile finale).
+Lightweight, crash-proof interactive New Year card — **zero heavy driving game / zero 9.3 MB `car.glb`**, instant Gift Box opening, `2026 → 2027` odometer celebration, the **original interactive 3D silky velvet rose** (lazy-loaded only on the Rose scene), wax-sealed lifafa, heartfelt 4-year friendship letter, and smile finale!
