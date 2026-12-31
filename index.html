@@ -70,9 +70,11 @@
       .minimap-cap { font-size: 1.9cqh; }
       .steer-btn, .pedal-btn { width: 13cqh; height: 12cqh; font-size: 3.2cqh; }
       .pedal-btn { font-size: 2.1cqh; }
-      .gta-speedo { min-width: 30cqw; padding: 1.2cqh 2.2cqw; bottom: 3cqh; }
-      .speed-num { font-size: 4.8cqh; }
-      .dist-val { font-size: 2.4cqh; }
+      .gta-speedo { min-width: 34cqw; padding: 1.2cqh 2.4cqw; bottom: 3cqh; }
+      .speedo-top { gap: 1.6cqw; }
+      .speed-num { font-size: 4.5cqh; }
+      .speed-unit { font-size: 2.0cqh; }
+      .dist-val { font-size: 2.2cqh; }
       .context-cta { font-size: 2.8cqh; padding: 1.6cqh 2.8cqw; }
       .glass-pill { font-size: 2.3cqh; padding: 1.2cqh 2.0cqw; }
     }
@@ -1168,8 +1170,8 @@
       worldScene.environment = buildAutomotiveWinterEnv(renderer); worldScene.environmentIntensity = 1.0;
 
       const worldCam = new THREE.PerspectiveCamera(56, 16/9, 0.1, 185);
-      worldScene.add(new THREE.HemisphereLight(0xc2daff, 0x2b3054, 1.18));
-      const moonDir = new THREE.DirectionalLight(0xe4eeff, 1.75); moonDir.position.set(-14, 28, 16); worldScene.add(moonDir);
+      worldScene.add(new THREE.HemisphereLight(0xd8e8ff, 0x3f436b, isMobile ? 2.15 : 1.18));
+      const moonDir = new THREE.DirectionalLight(0xfff4e8, isMobile ? 2.65 : 1.75); moonDir.position.set(-14, 28, 16); worldScene.add(moonDir);
 
       // Aurora Starlit Sky Dome
       const skyMat = new THREE.ShaderMaterial({
@@ -1487,7 +1489,7 @@
         const buckets={FL:{m:[],f:true},FR:{m:[],f:true},RL:{m:[],f:false},RR:{m:[],f:false}};
         model.traverse((obj)=>{
           if(!obj.isMesh) return; const mn=(obj.material&&obj.material.name)||'';
-          if(mn.includes('CarPaint_01')&&obj.material){ obj.material.color.setHex(0xd4143f);obj.material.metalness=0.62;obj.material.roughness=0.16;if('clearcoat'in obj.material){obj.material.clearcoat=1.0;obj.material.clearcoatRoughness=0.06;}obj.material.emissive.setHex(0x28020b);obj.material.emissiveIntensity=0.35;obj.material.envMapIntensity=1.9;obj.material.needsUpdate=true; }
+          if(mn.includes('CarPaint_01')&&obj.material){ obj.material.color.setHex(0xe81847);obj.material.metalness=isMobile?0.35:0.62;obj.material.roughness=isMobile?0.28:0.16;if('clearcoat'in obj.material){obj.material.clearcoat=isMobile?0.4:1.0;obj.material.clearcoatRoughness=0.06;}obj.material.emissive.setHex(0x4a0516);obj.material.emissiveIntensity=isMobile?0.55:0.35;obj.material.envMapIntensity=1.9;obj.material.needsUpdate=true; }
           if(mn.includes('GLASS')&&obj.material){ obj.material.envMapIntensity=1.85;obj.material.roughness=0.06;obj.material.color.setHex(0x162233);obj.material.opacity=0.90;obj.material.transparent=true; }
           if((mn.includes('LGT')||mn.includes('LGT1'))&&obj.material) obj.material.emissiveIntensity=Math.max(obj.material.emissiveIntensity||0,1.45);
           if(mn.includes('Tires')||mn.includes('Rims1')||mn.includes('Lugnuts')){ const box=new THREE.Box3().setFromObject(obj),c=new THREE.Vector3();box.getCenter(c);buckets[(c.z<0?'F':'R')+(c.x<0?'L':'R')].m.push({obj,c}); }
